@@ -695,6 +695,16 @@
       </div>
     </section>
   </section>
+<style id="np-touch">
+/* Touch devices have no spotlight, so show the Next Project text in full (the hover mask used to hide its middle) */
+@media (hover:none){
+  .np .np__title::after,.np .np__sub::after{-webkit-mask-image:none!important;mask-image:none!important}
+  .np--ms .np__sub::after{color:#866BD7}
+}
+/* phones + tablets: no tall empty block around Next Project */
+@media (max-width:999px){.np{min-height:0;padding:96px 0}}
+@media (max-width:767px){.np{padding:88px 0}}
+</style>
 </body>
 
 <script src="asset/javascript/javascript.js"></script>
