@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <base href="../"><!-- moved into tests/: resolve assets and links from the site root -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="asset/javascript/page-transition.js"></script>
+<script src="asset/javascript/dot-cursor.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inspiration&family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700;800&family=Irish+Grover&family=Istok+Web:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="asset/css/styles3.0.css">
+  <link href="https://cdn.rawgit.com/michalsnik/aos/2.1.1/dist/aos.css" rel="stylesheet">
+  <!-- Phosphor icons (bold) -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+  <script src="asset/javascript/javascript.js"></script>
+  <title>Lina Wang | Microsoft Teams Case Study</title>
+  <link rel="icon" type="image/svg+xml" href="/asset/image/Home3.0/favicon.svg">
+
+  <script src="https://cdn.rawgit.com/michalsnik/aos/2.1.1/dist/aos.js"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD4VM5JDWE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-RD4VM5JDWE');
+  </script>
+
+
+  <link rel="stylesheet" href="asset/css/nav-glass.css">
+  <link rel="stylesheet" href="asset/css/nurtur-page.css">
+  <style>
+    /* nurtur components, recolored for Teams */
+    .ms-nt { --mint: #E8EBFA; --mint-2: #C9CDF5; --mint-soft: #F3F4FD; --green: #5E57FE; --green-deep: #3F3AAE; }
+    .ms-nt .nt-label { color: #4B45C8; }
+    .ms-nt .t-problem .nt-label { color: #8A5A00; }
+    .ms-nt .t-impact .nt-label { color: var(--mint-2); }
+    .ms-nt .feature-section__subtitle span { color: #5E57FE; }
+    .ms-lead { max-width: 970px; margin-top: 16px !important; }
+    .ms-todo { background: #FFF3B0; padding: 0 4px; border-radius: 4px; }
+
+    /* problem: signal cards */
+    .ms-signals { display: grid; gap: 24px; margin-top: 32px; align-items: stretch; }
+    @media (min-width: 900px) { .ms-signals { grid-template-columns: 1fr auto 1fr; } }
+    .ms-signal { background: var(--mint-soft); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+    .ms-signal__visual { background: #fff; border-radius: 20px; padding: 28px; min-height: 180px; display: grid; place-items: center; }
+    .ms-signal h3 { font-size: 24px; font-weight: 600; line-height: 1.3; margin: 0; }
+    .ms-signal p { font-size: 15px; color: var(--ink-2); line-height: 1.5; margin-top: 6px !important; }
+    .ms-dots { display: grid; grid-template-columns: repeat(10, 18px); gap: 10px; }
+    .ms-dots span { width: 18px; height: 18px; border-radius: 50%; background: #D9DBE3; }
+    .ms-dots span.on { background: #5E57FE; }
+    .ms-dots-legend { display: flex; gap: 20px; margin-top: 16px; font-size: 13px; color: var(--ink-2); justify-content: center; }
+    .ms-dots-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .ms-filter-mock { width: 100%; max-width: 340px; }
+    .ms-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ms-chip { padding: 8px 16px; border-radius: 999px; border: 1px solid #D9DBE3; font-size: 14px; color: var(--ink-2); background: #fff; }
+    .ms-chip.on { background: #5E57FE; border-color: #5E57FE; color: #fff; font-weight: 600; }
+    .ms-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 20px; }
+    .ms-day { text-align: center; font-size: 12px; color: var(--ink-2); }
+    .ms-day b { display: block; height: 36px; border-radius: 10px; background: #E8EBFA; margin-bottom: 6px; position: relative; }
+    .ms-day b::before { content: ""; position: absolute; left: 50%; top: 50% !important; width: 10px; height: 10px; border-radius: 50%; background: #5E57FE; transform: translate(-50%,-50%); }
+
+    .ms-signals__join { display: grid; place-items: center; }
+    .ms-signals__join span { background: var(--ink); color: #fff; border-radius: 999px; padding: 12px 18px; font-size: 14px; font-weight: 600; text-align: center; line-height: 1.3; }
+    @media (min-width: 900px) { .ms-signals__join span { writing-mode: initial; max-width: 120px; border-radius: 20px; } }
+
+    .ms-key { font-weight: 600; background-image: linear-gradient(rgba(94,87,254,.28), rgba(94,87,254,.28)); background-repeat: no-repeat; background-size: 100% .35em; background-position: 0 88%; }
+
+    /* problem: how I dug in */
+    .ms-steps-head { margin-top: 56px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .ms-steps-head h3 { font-size: 28px; font-weight: 600; margin: 0; }
+    .ms-steps { display: grid; gap: 16px; margin-top: 20px; }
+    @media (min-width: 900px) { .ms-steps { grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: stretch; } }
+    .ms-step { background: var(--butter); border-radius: 24px; padding: 28px; }
+    .ms-step__num { width: 40px; height: 40px; border-radius: 50%; background: #111318; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 16px; }
+    .ms-step h4 { font-size: 20px; font-weight: 600; margin: 16px 0 6px; }
+    .ms-step p { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+    .ms-step__arrow { display: grid; place-items: center; font-size: 24px; color: #8A5A00; }
+    @media (max-width: 899px) { .ms-step__arrow { transform: rotate(90deg); height: 24px; } }
+
+
+    /* problem: magnifier investigation board */
+    .ms-board { position: relative; margin-top: 20px; background: #EAE5FD; border-radius: var(--radius); padding: 32px; }
+    .ms-clues { display: grid; gap: 20px; }
+    @media (min-width: 900px) { .ms-clues { grid-template-columns: repeat(3, 1fr); } }
+    .ms-clue { background: #fff; border-radius: 22px; padding: 24px; cursor: default; transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s, opacity .45s; opacity: .7; }
+    .ms-clue.is-on { opacity: 1; transform: translateY(-6px) scale(1.03); box-shadow: 0 24px 48px rgba(17,19,24,.12); }
+    .ms-clue__kind { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4B45C8; }
+    .ms-clue__kind i { font-size: 20px; }
+    .ms-clue__art { height: 120px; margin: 18px 0; border-radius: 14px; background: #F5F2FF; display: grid; place-items: center; padding: 16px; }
+    .ms-clue h4 { font-size: 19px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; }
+    .ms-clue p { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+    .ms-clue__insight { margin-top: 14px !important; padding-top: 14px; border-top: 1px dashed #CFC6F7; color: #111318 !important; font-weight: 500; max-height: 0; overflow: hidden; opacity: 0; padding-top: 0; border-top-color: transparent; transition: max-height .5s, opacity .5s, padding-top .5s, border-color .5s; }
+    .ms-clue.is-on .ms-clue__insight { max-height: 140px; opacity: 1; padding-top: 14px; border-top-color: #CFC6F7; }
+    /* mini art: bars */
+    .ms-bars { display: flex; align-items: flex-end; gap: 10px; height: 80px; }
+    .ms-bars span { width: 22px; border-radius: 6px 6px 0 0; background: #D6CFFA; }
+    .ms-bars span.hi { background: #5E57FE; }
+    /* mini art: quotes */
+    .ms-bubbles { width: 100%; display: grid; gap: 8px; }
+    .ms-bubble { background: #fff; border-radius: 14px 14px 14px 4px; padding: 10px 12px; display: grid; gap: 6px; width: 80%; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    .ms-bubble:nth-child(2) { justify-self: end; border-radius: 14px 14px 4px 14px; width: 65%; }
+    .ms-bubble i { display: block; height: 6px; border-radius: 3px; background: #D6CFFA; }
+    .ms-bubble i + i { width: 60%; }
+    /* mini art: coworkers */
+    .ms-people { display: flex; }
+    .ms-people span { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #F5F2FF; margin-left: -10px; display: grid; place-items: center; font-weight: 600; color: #fff; font-size: 14px; }
+    .ms-people span:first-child { margin-left: 0; }
+    /* the glass */
+    .ms-glass { position: absolute; top: 0; left: 0; width: 92px; height: 92px; pointer-events: none; z-index: 3; transition: transform .9s cubic-bezier(.65,0,.25,1); }
+    .ms-glass__lens { position: absolute; inset: 0; width: 72px; height: 72px; border-radius: 50%; border: 7px solid #111318; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.75), rgba(232,235,250,.35) 60%, rgba(94,87,254,.15)); box-shadow: 0 10px 24px rgba(17,19,24,.18); }
+    .ms-glass__handle { position: absolute; left: 62px; top: 60px; width: 34px; height: 11px; border-radius: 6px; background: #111318; transform: rotate(45deg); transform-origin: left center; }
+    @media (max-width: 899px) { .ms-glass { width: 72px; height: 72px; } .ms-glass__lens { width: 56px; height: 56px; border-width: 6px; } .ms-glass__handle { left: 48px; top: 46px; width: 26px; height: 9px; } }
+    @media (prefers-reduced-motion: reduce) { .ms-glass, .ms-clue, .ms-clue__insight { transition: none; } }
+
+    /* problem: opportunity + design goals (side by side) */
+    .ms-opp { margin-top: 40px; display: grid; gap: 24px; }
+    @media (min-width: 900px) { .ms-opp { grid-template-columns: 5fr 6fr; } }
+    .ms-opp > * { min-width: 0; }
+    .ms-opp__q { background: var(--green-deep); color: #fff; border-radius: var(--radius); padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; }
+    .ms-opp__q .nt-label { color: var(--mint-2); }
+    .ms-opp__q h3 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 600; line-height: 1.3; margin: 10px 0 0; }
+    .ms-opp__goals { background: var(--butter); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .ms-opp__goals .nt-label { color: #8A5A00; margin-bottom: 4px; }
+    .ms-goal2 { background: #fff; border-radius: 18px; padding: 18px 22px; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; }
+    .ms-goal2__n { width: 44px; height: 44px; border-radius: 50%; background: #111318; color: #fff; display: grid; place-items: center; font-weight: 600; }
+    .ms-goal2 b { font-size: 20px; font-weight: 600; }
+    .ms-goal2 b em { font-style: normal; font-weight: 400; color: var(--ink-2); }
+    .ms-goal2 p { font-size: 15px; color: var(--ink-2); margin-top: 2px !important; }
+    @media (max-width: 899px) { .ms-opp__q { min-height: 0; padding: 28px; } .ms-opp__goals { padding: 24px; } }
+
+    /* problem: opportunity banner */
+    .ms-hmw { margin-top: 40px; background: var(--green-deep); color: #fff; border-radius: var(--radius); padding: 40px; display: grid; gap: 32px; align-items: center; }
+    @media (min-width: 900px) { .ms-hmw { grid-template-columns: 5fr 6fr; } }
+    .ms-hmw h3 { font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.3; margin: 8px 0 0; }
+    .ms-hmw__goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .ms-goal { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 20px 16px; text-align: center; }
+    .ms-goal b { display: block; font-size: 22px; font-weight: 600; }
+    .ms-goal span { display: block; font-size: 14px; color: var(--mint-2); margin-top: 4px; }
+    .ms-goal em { display: block; font-style: normal; font-size: 13px; line-height: 1.45; color: #fff; opacity: .85; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); }
+    .ms-hmw > * { min-width: 0; }
+    @media (max-width: 899px) { .ms-hmw { padding: 28px; } .ms-hmw__goals { grid-template-columns: 1fr; } .ms-goal { text-align: left; } }
+    .ms-goals-label { color: var(--mint-2) !important; margin-bottom: 12px; }
+
+    /* team */
+    .ms-collab { display: grid; gap: 24px; margin-top: 32px; }
+    @media (min-width: 900px) { .ms-collab { grid-template-columns: repeat(4, 1fr); } }
+    .ms-collab .nt-tile { background: var(--mint-soft); padding: 32px; }
+    .ms-collab .nt-tile h3 { font-size: 22px; margin: 16px 0 10px; }
+    .ms-collab .nt-tile p { font-size: 15px; }
+    .ms-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--green-deep); color: #fff; display: grid; place-items: center; font-size: 22px; }
+    /* team cards: Option C + Teams presence dot and reactions */
+    .ms-collab .nt-tile { background: #fff !important; border: 1px solid #ECECF2; padding: 0 !important; overflow: visible; outline: none;
+      transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+    .ms-collab .nt-tile:nth-child(1) { --acc: #5E57FE; } .ms-collab .nt-tile:nth-child(2) { --acc: #3C8358; }
+    .ms-collab .nt-tile:nth-child(3) { --acc: #E5A500; } .ms-collab .nt-tile:nth-child(4) { --acc: #2E7CC4; }
+    .ms-collab .ms-icon { background: var(--acc); position: relative; }
+    /* Blend 2: pastel header band holds the avatar + name */
+    .ms-collab .ms-who { margin: 0 0 16px; padding: 22px 28px; border-radius: 29px 29px 0 0; background: var(--band); }
+    .ms-collab .nt-tile > p { padding: 0 28px 28px; }
+    .ms-collab .nt-tile:nth-child(1) { --band: #EAE5FD; } .ms-collab .nt-tile:nth-child(2) { --band: #DBEDE8; }
+    .ms-collab .nt-tile:nth-child(3) { --band: #FBF1DC; } .ms-collab .nt-tile:nth-child(4) { --band: #E6EFF8; }
+    .ms-collab .ms-icon::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 14px; height: 14px; border-radius: 50%; background: #92C353; border: 3px solid #fff; }
+    .ms-collab .nt-tile:hover, .ms-collab .nt-tile:focus-visible { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(17,19,24,.10); }
+    .ms-collab .nt-tile:focus-visible { box-shadow: 0 0 0 3px var(--acc), 0 20px 40px rgba(17,19,24,.10); }
+    .ms-who { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .ms-who .ms-icon { flex: none; }
+    .ms-collab .nt-tile .ms-who h3 { margin: 0; font-size: 20px; }
+    .ms-react { position: absolute; top: -20px; right: 20px; display: flex; align-items: center; gap: 4px; background: #fff; border-radius: 999px; padding: 6px 10px;
+      box-shadow: 0 6px 18px rgba(17,19,24,.16); opacity: 0; transform: translateY(8px) scale(.85); transform-origin: right bottom; pointer-events: none;
+      transition: opacity .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .ms-react svg { display: block; }
+    .ms-react b { font-size: 13px; font-weight: 600; color: #44484F; margin-left: 2px; }
+    .ms-collab .nt-tile:hover .ms-react, .ms-collab .nt-tile:focus-visible .ms-react { opacity: 1; transform: none; }
+    .ms-collab .nt-tile:nth-child(2) .ms-react { transition-delay: 0s; }
+    @media (hover: none) { .ms-react { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .ms-collab .nt-tile, .ms-react { transition: none; } }
+    .ms-callout { margin-top: 24px; background: #fff; border: 2px solid #5E57FE; border-radius: 24px; padding: 20px 28px; font-size: 18px; font-weight: 500; line-height: 1.5; display: flex; gap: 16px; align-items: center; }
+    .ms-callout i { font-size: 30px; color: #5E57FE; flex: none; }
+
+    /* mild-to-wild spectrum */
+    .ms-spectrum-bar { margin-top: 32px; height: 6px; border-radius: 999px; background: #D6D2FB; position: relative; }
+    .ms-spectrum-bar::before, .ms-spectrum-bar::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translateY(-50%); }
+    .ms-spectrum-bar::before { left: 0; background: #D6D2FB; } .ms-spectrum-bar::after { right: 0; background: #3F3AAE; }
+    .ms-spectrum-ends { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #44484F; margin-top: 10px; }
+    .ms-spectrum { display: grid; gap: 24px; margin-top: 24px; }
+    @media (min-width: 900px) { .ms-spectrum { grid-template-columns: repeat(3, 1fr); } }
+    .ms-spectrum .nt-tile { padding: 32px; }
+    .ms-spectrum .nt-tile h3 { font-size: 24px; }
+    .ms-opt--mild { background: var(--mint-soft); }
+    .ms-opt--mid { background: var(--mint); }
+    .ms-opt--wild { background: var(--green-deep); color: #fff; }
+    .ms-opt--wild .nt-label { color: var(--mint-2); }
+    .ms-opt__out { margin-top: 20px !important; padding-top: 16px; border-top: 1px solid rgba(17,19,24,.12); font-size: 14px !important; font-weight: 600; }
+    .ms-opt--wild .ms-opt__out { border-color: rgba(255,255,255,.3); }
+    .ms-sketch { margin-top: 24px; border: 2px dashed #C9CDF5; border-radius: 24px; padding: 48px 24px; text-align: center; color: #44484F; font-size: 16px; background: #FAFAFF; }
+
+    /* decisions */
+    .ms-decision { display: grid; gap: 24px; margin-top: 24px; }
+    @media (min-width: 900px) { .ms-decision { grid-template-columns: 1fr 1fr; } }
+    .ms-decision .nt-tile { padding: 32px; }
+    .ms-decision .nt-tile h3 { font-size: 24px; }
+    .ms-learned { background: var(--butter); }
+    .ms-learned .nt-label { color: #8A5A00; }
+    .ms-designed { background: var(--mint); }
+
+    /* impact numbers */
+    .ms-impact-card__value { font-family: 'Poppins', sans-serif; font-size: 48px; font-weight: 600; color: #5E57FE; line-height: 1.1; }
+    .ms-impact .ms-impact-card { padding: 40px 28px; }
+
+    /* next steps */
+    .ms-nt .t-rule p { font-size: 15px; line-height: 1.6; margin-top: 10px; color: #44484F; }
+
+
+    /* ===== design <-> code section ===== */
+    .ms-dc { display: grid; gap: 20px; margin-top: 32px; align-items: center; }
+    @media (min-width: 1000px) { .ms-dc { grid-template-columns: 1fr 96px 1fr; } }
+    .ms-win { border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(17,19,24,.14); border: 1px solid #E3E4EA; min-width: 0; }
+    .ms-win__bar { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px; font-size: 12px; font-weight: 500; }
+    .ms-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; flex: none; }
+    .ms-win__bar i:nth-child(2) { background: #FEBC2E; } .ms-win__bar i:nth-child(3) { background: #28C840; }
+    .ms-win__bar span { margin-left: 10px; }
+    .ms-win__label { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+    /* design tool window */
+    .ms-fig .ms-win__bar { background: #2C2C2C; color: #E6E6E6; }
+    .ms-fig__tools { height: 34px; background: #2C2C2C; border-top: 1px solid #3A3A3A; display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+    .ms-fig__tools b { width: 16px; height: 16px; border-radius: 4px; background: #4A4A4A; }
+    .ms-fig__tools b.on { background: #0D99FF; }
+    .ms-fig__body { display: grid; grid-template-columns: 22% 1fr; height: 300px; background: #fff; }
+    .ms-fig__layers { border-right: 1px solid #ECECEC; padding: 12px 10px; display: grid; align-content: start; gap: 9px; }
+    .ms-fig__layers u { display: block; height: 7px; border-radius: 4px; background: #E6E6E6; text-decoration: none; }
+    .ms-fig__layers u.on { background: #CFE8FF; }
+    .ms-canvas { position: relative; background: #F5F5F5; overflow: hidden; }
+    .ms-frame { position: absolute; left: 7%; top: 13%; width: 40%; height: 78%; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .ms-frame::before { content: "Sidebar"; position: absolute; top: -18px; left: 0; font-size: 11px; color: #888; }
+    .ms-frame__head { height: 14%; border-bottom: 1px solid #F0F0F0; display: flex; align-items: center; padding: 0 9%; }
+    .ms-frame__head u { width: 45%; height: 7px; border-radius: 4px; background: #D9DBE3; }
+    .ms-row { position: absolute; left: 7%; width: 86%; height: 14%; display: flex; align-items: center; gap: 8%; }
+    .ms-row i { width: 22px; height: 22px; border-radius: 50%; background: #E8EBFA; flex: none; }
+    .ms-row u { flex: 1; height: 7px; border-radius: 4px; background: #E6E6E6; }
+    .ms-row:nth-of-type(2) { top: 20%; } .ms-row:nth-of-type(3) { top: 38%; }
+    .ms-drop { position: absolute; left: 7%; width: 86%; top: 57%; height: 2px; background: #0D99FF; border-radius: 2px; opacity: 0; animation: msDrop 24s infinite; }
+    .ms-drag { position: absolute; left: 60%; top: 66%; width: 34%; height: 13%; animation: msDrag 24s infinite cubic-bezier(.65,0,.35,1); z-index: 2; }
+    .ms-drag__el { position: absolute; inset: 0; background: #5E57FE; border-radius: 8px; display: flex; align-items: center; gap: 8%; padding: 0 8%; outline: 1.5px solid #0D99FF; outline-offset: 3px; animation: msPop 24s infinite; }
+    .ms-drag__el i { width: 18px; height: 18px; border-radius: 5px; background: rgba(255,255,255,.35); flex: none; }
+    .ms-drag__el u { flex: 1; height: 7px; border-radius: 4px; background: rgba(255,255,255,.7); }
+    .ms-drag__el::before, .ms-drag__el::after { content: ""; position: absolute; width: 6px; height: 6px; background: #fff; border: 1.5px solid #0D99FF; }
+    .ms-drag__el::before { top: -7px; left: -7px; } .ms-drag__el::after { bottom: -7px; right: -7px; }
+    .ms-drag__el::before, .ms-drag__el::after { animation: msHandles 24s infinite; }
+    @keyframes msHandles { 0%, 16.25% { opacity: 1; } 16.46%, 97.5% { opacity: 0; } 100% { opacity: 1; } }
+    .ms-cursor { position: absolute; left: 55%; top: 40%; width: 22px; height: 22px; animation: msCursor 24s infinite cubic-bezier(.65,0,.35,1); filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+    @keyframes msCursor { 0% { transform: translate(90px, 60px); } 7.2%, 100% { transform: translate(0, 0); } }
+    @keyframes msDrag { 0%, 3.33% { left: 60%; top: 66%; width: 34%; } 10.83%, 97.5% { left: 9.5%; top: 58%; width: 35%; opacity: 1; } 98.75% { opacity: 0; } 100% { left: 60%; top: 66%; width: 34%; opacity: 0; } }
+    @keyframes msPop { 0%, 10.83% { transform: scale(1); } 11.67% { transform: scale(1.06); } 12.5%, 100% { transform: scale(1); } }
+    @keyframes msDrop { 0%, 5% { opacity: 0; } 5.83%, 10.42% { opacity: 1; } 11.04%, 100% { opacity: 0; } }
+
+    /* code editor window */
+    .ms-code { background: #1E1F2B; }
+    .ms-code .ms-win__bar { background: #181922; color: #9AA0B4; }
+    .ms-code__tabs { display: flex; align-items: center; gap: 10px; background: #181922; padding: 0 14px 0 0; height: 34px; border-top: 1px solid #262838; }
+    .ms-code__tab { height: 100%; display: flex; align-items: center; padding: 0 14px; background: #1E1F2B; color: #E6E8F0; font-size: 12px; border-top: 2px solid #5E57FE; }
+    .ms-code__ai { margin-left: auto; font-size: 11px; font-weight: 600; color: #C9C5FF; background: rgba(94,87,254,.25); border-radius: 999px; padding: 3px 10px; }
+    .ms-code__split { display: grid; grid-template-columns: 1fr 38%; height: 300px; }
+    .ms-code__split > * { min-width: 0; }
+    .ms-chat { background: #181922; border-left: 1px solid #262838; display: flex; flex-direction: column; padding: 10px; gap: 10px; font-size: 11.5px; line-height: 1.45; }
+    .ms-chat__head { display: flex; align-items: center; gap: 6px; color: #9AA0B4; font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .ms-chat__log { flex: 1; display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; }
+    .ms-chat__msg { border-radius: 12px; padding: 8px 10px; opacity: 0; }
+    .ms-chat__msg--me { align-self: flex-end; max-width: 92%; background: #5E57FE; color: #fff; border-bottom-right-radius: 4px; animation: msMe 24s infinite; }
+    .ms-chat__slot { display: grid; }
+    .ms-chat__slot > * { grid-area: 1 / 1; }
+    .ms-chat__msg--ai { align-self: start; background: #2A2C3D; color: #E6E8F0; border-bottom-left-radius: 4px; animation: msAi 24s infinite; }
+    .ms-chat__msg--me code { font: 11px Menlo, Consolas, monospace; color: #fff; background: rgba(255,255,255,.18); border-radius: 3px; padding: 0 3px; }
+    .ms-chat__msg--ai code { font: 11px Menlo, Consolas, monospace; color: #82AAFF; }
+    .ms-chat__dots { align-self: start; justify-self: start; display: flex; gap: 4px; background: #2A2C3D; border-radius: 12px; padding: 10px 12px; opacity: 0; animation: msDots 24s infinite; }
+    .ms-chat__dots i { width: 6px; height: 6px; border-radius: 50%; background: #9AA0B4; animation: msBlink 1s infinite; }
+    .ms-chat__dots i:nth-child(2) { animation-delay: .15s; } .ms-chat__dots i:nth-child(3) { animation-delay: .3s; }
+    .ms-chat__input { border: 1px solid #2E3044; border-radius: 10px; padding: 8px 10px; color: #5C6178; }
+    @keyframes msMe { 0%, 37.08% { opacity: 0; transform: translateY(6px); } 37.92%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes msDots { 0%, 37.92% { opacity: 0; } 38.54%, 45.42% { opacity: 1; } 46.04%, 100% { opacity: 0; } }
+    @keyframes msAi { 0%, 46.04% { opacity: 0; transform: translateY(6px); } 47.08%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes msBlink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+    .ms-code__body { padding: 16px 0; font: 12px/1.85 "SFMono-Regular", Menlo, Consolas, monospace; color: #D6DEEB; overflow: hidden; }
+    .ms-ln { display: block; white-space: pre; padding-right: 12px; }
+    .ms-ln em { display: inline-block; width: 40px; text-align: right; padding-right: 16px; color: #4B5066; font-style: normal; }
+    .k { color: #C792EA; } .t { color: #82AAFF; } .a { color: #FFCB6B; } .st { color: #C3E88D; } .pn { color: #89DDFF; }
+    .ms-ln--new { animation: msNewBg 24s infinite; }
+    .ms-ln--new .ms-type { display: inline-block; overflow: hidden; vertical-align: top; width: 0; animation: msType 24s infinite steps(34, end); }
+    .ms-caret { display: inline-block; width: 2px; height: 1.2em; background: #E6E8F0; vertical-align: text-bottom; animation: msCaret 24s infinite; }
+    @keyframes msType { 0%, 38.75% { width: 0; } 45.83%, 97.5% { width: 34ch; } 100% { width: 0; } }
+    @keyframes msNewBg { 0%, 38.54% { background: transparent; } 39.58%, 97.5% { background: rgba(40,200,64,.12); } 100% { background: transparent; } }
+    @keyframes msCaret { 0%, 38.54% { opacity: 0; } 38.75%, 97.5% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* sync arrows */
+    .ms-sync { display: grid; justify-items: center; gap: 10px; }
+    .ms-sync span { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #111318; }
+    .ms-arrow { width: 40px; height: 40px; display: block; }
+    .ms-arrow--fwd { transform: rotate(-45deg); animation: msNudgeR 2.4s ease-in-out infinite; }
+    .ms-arrow--back { transform: rotate(135deg); animation: msNudgeL 2.4s ease-in-out infinite 1.2s; }
+    @keyframes msNudgeR { 0%, 100% { transform: translateX(0) rotate(-45deg); } 50% { transform: translateX(6px) rotate(-45deg); } }
+    @keyframes msNudgeL { 0%, 100% { transform: translateX(0) rotate(135deg); } 50% { transform: translateX(-6px) rotate(135deg); } }
+    .ms-dc > * { min-width: 0; }
+    @media (max-width: 999px) {
+      .ms-sync { display: flex; justify-content: center; align-items: center; gap: 16px; }
+      .ms-darrow { transform: rotate(90deg); width: 110px; }
+      .ms-stage .ms-preview { padding: 12px; }
+      .t-task { right: 18px; top: 18px; max-width: 140px; } .t-done { right: 18px; bottom: 18px; } .t-rec { left: 18px; bottom: 18px; }
+      .ms-arrow { width: 32px; height: 32px; }
+      .ms-arrow--fwd { animation: none; transform: rotate(45deg); }
+      .ms-arrow--back { animation: none; transform: rotate(-135deg); }
+      .ms-code__body { font-size: 11px; }
+      .ms-code__split { grid-template-columns: 1fr; height: auto; }
+      .ms-chat { border-left: none; border-top: 1px solid #262838; min-height: 190px; }
+    }
+
+
+    /* state arrow (Design / Build / Test) */
+    .ms-state { gap: 14px !important; }
+    .ms-darrow { display: block; }
+    .ms-states { display: flex; gap: 4px; }
+    .ms-sync .ms-states span { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; padding: 4px 8px; border-radius: 999px; color: #8A8886; background: #F0F0F4; }
+    .st-d { animation: stD 24s infinite; } .st-b { animation: stB 24s infinite; } .st-t { animation: stT 24s infinite; }
+    @keyframes stD { 0%, 27.2% { background: #17A9CB; color: #fff; } 28%, 100% { background: #F0F0F4; color: #8A8886; } }
+    @keyframes stB { 0%, 27.2% { background: #F0F0F4; color: #8A8886; } 28%, 51.2% { background: #7B61FF; color: #fff; } 52%, 100% { background: #F0F0F4; color: #8A8886; } }
+    @keyframes stT { 0%, 51.2% { background: #F0F0F4; color: #8A8886; } 52%, 96% { background: #E86BC4; color: #fff; } 97%, 100% { background: #F0F0F4; color: #8A8886; } }
+
+    /* Preview tab */
+    .ms-stage { position: relative; }
+    .ms-stage > .ms-code__split { animation: msCodeOut 24s infinite; }
+    .ms-tab-code { animation: msTabCode 24s infinite; }
+    .ms-tab-prev { color: #9AA0B4; background: #181922; border-top-color: transparent; animation: msTabPrev 24s infinite; }
+    @keyframes msTabCode { 0%, 55% { background: #1E1F2B; color: #E6E8F0; border-top-color: #5E57FE; } 55.21%, 97.5% { background: #181922; color: #9AA0B4; border-top-color: transparent; } 98.75%, 100% { background: #1E1F2B; color: #E6E8F0; border-top-color: #5E57FE; } }
+    @keyframes msTabPrev { 0%, 55% { background: #181922; color: #9AA0B4; border-top-color: transparent; } 55.21%, 97.5% { background: #FFFFFF; color: #242424; border-top-color: #E86BC4; } 98.75%, 100% { background: #181922; color: #9AA0B4; border-top-color: transparent; } }
+    @keyframes msCodeOut { 0%, 55% { opacity: 1; } 55.83%, 97.5% { opacity: 0; } 98.75%, 100% { opacity: 1; } }
+    .ms-preview { position: absolute; inset: 0; background: #F7F7FA; padding: 18px; opacity: 0; animation: msPrevIn 24s infinite; }
+    @keyframes msPrevIn { 0%, 55% { opacity: 0; } 55.83%, 97.5% { opacity: 1; } 98.75%, 100% { opacity: 0; } }
+    .t-app { display: grid; grid-template-columns: 46% 1fr; height: 100%; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.05); overflow: hidden; }
+    .t-side { border-right: 1px solid #F0F0F0; padding: 12px; display: grid; align-content: start; gap: 10px; position: relative; }
+    .t-h u { display: block; width: 50%; height: 8px; border-radius: 4px; background: #D9DBE3; }
+    .t-r { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; border-radius: 8px; }
+    .t-r i { width: 20px; height: 20px; border-radius: 50%; background: #E8EBFA; flex: none; }
+    .t-r u { flex: 1; height: 7px; border-radius: 4px; background: #E6E6E6; }
+    .t-g { background: #5E57FE; animation: msGClick 24s infinite; }
+    .t-g i { background: rgba(255,255,255,.35); border-radius: 5px; }
+    .t-g u { background: rgba(255,255,255,.7); }
+    .t-g em { font-style: normal; font-size: 10px; font-weight: 600; color: #5E57FE; background: #fff; border-radius: 999px; padding: 1px 6px; }
+    .t-sub { display: grid; gap: 7px; padding-left: 38px; overflow: hidden; max-height: 0; opacity: 0; animation: msSub 24s infinite; }
+    .t-sub u { display: block; height: 6px; border-radius: 3px; background: #E6E6EE; width: 80%; }
+    .t-main { padding: 16px; display: grid; align-content: start; gap: 10px; }
+    .t-main u { display: block; height: 8px; border-radius: 4px; background: #EEEFF3; }
+    .t-pcur { position: absolute; width: 20px; height: 20px; left: 62%; top: 128px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); animation: msPCur 24s infinite cubic-bezier(.65,0,.35,1); }
+    .t-task { position: absolute; right: 26px; top: 26px; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(17,19,24,.14); padding: 10px 14px; font-size: 12px; line-height: 1.4; color: #424242; max-width: 170px; border-left: 4px solid #5B5FC7; opacity: 0; animation: msTask 24s infinite; }
+    .t-task b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #5B5FC7; }
+    .t-rec { position: absolute; left: 26px; bottom: 26px; display: flex; align-items: center; gap: 6px; background: #242424; color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; }
+    .t-rec i { width: 8px; height: 8px; border-radius: 50%; background: #E74856; animation: msBlink 1s infinite; }
+    .t-done { position: absolute; right: 26px; bottom: 26px; background: #13A10E; color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; box-shadow: 0 6px 16px rgba(19,161,14,.35); opacity: 0; animation: msDone 24s infinite; }
+    @keyframes msPCur { 0%, 60% { transform: translate(120px, 90px); } 64.17%, 64.58% { transform: translate(0, 0); } 65% { transform: translate(0, 0) scale(.82); } 65.62%, 100% { transform: translate(0, 0) scale(1); } }
+    @keyframes msGClick { 0%, 64.79% { box-shadow: none; } 65.21% { box-shadow: 0 0 0 4px rgba(19,161,14,.35); } 67.08%, 100% { box-shadow: none; } }
+    @keyframes msSub { 0%, 65.42% { max-height: 0; opacity: 0; } 67.08%, 97.5% { max-height: 60px; opacity: 1; } 100% { max-height: 0; opacity: 0; } }
+    @keyframes msTask { 0%, 56.67% { opacity: 0; transform: translateY(-6px); } 57.92%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes msDone { 0%, 68.33% { opacity: 0; transform: translateY(8px); } 69.38%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+
+    /* chat-message connector */
+    @media (min-width: 1000px) { .ms-dc { grid-template-columns: 1fr 200px 1fr; } }
+    .ms-tchat { gap: 12px !important; }
+    .ms-tmsg { display: flex; gap: 9px; align-items: flex-start; background: #fff; border: 1px solid #E6E6EE; border-radius: 10px; padding: 11px; box-shadow: 0 4px 14px rgba(17,19,24,.08); width: 196px; opacity: 0; }
+    .ms-tmsg--me { animation: tMe 24s infinite; }
+    .ms-tmsg--bot { animation: tBot 24s infinite; }
+    .ms-tav { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; }
+    .ms-tav--me { background: #fff; }
+    .ms-tav--me img { width: 30px; height: 30px; display: block; }
+    .ms-tav i { position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; background: #92C353; border: 2px solid #fff; }
+    .ms-sync .ms-tmsg b { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #242424; letter-spacing: 0; text-transform: none; }
+    .ms-tmsg b em { font-style: normal; font-weight: 400; color: #8A8886; font-size: 11px; }
+    .ms-sync .ms-tapp { font-size: 9.5px; font-weight: 600; color: #616161; border: 1px solid #D1D1D1; border-radius: 4px; padding: 0 4px; letter-spacing: .04em; text-transform: uppercase; }
+    .ms-tmsg p { font-size: 12px; color: #424242; margin-top: 3px !important; line-height: 1.4; }
+    @keyframes tMe { 0%, 29.41% { opacity: 0; transform: translateY(8px); } 30.88%, 51.76% { opacity: 1; transform: none; } 53.53%, 97.06% { opacity: .35; transform: none; } 100% { opacity: 0; } }
+    @keyframes tBot { 0%, 46.4% { opacity: 0; transform: translateY(8px); } 47.4%, 79.6% { opacity: 1; transform: none; } 80.8%, 97.6% { opacity: .35; transform: none; } 100% { opacity: 0; } }
+    @media (max-width: 999px) { .ms-sync.ms-tchat { flex-direction: column; } .ms-tmsg { width: 100%; max-width: 360px; } .ms-dir { display: none; } }
+
+
+    /* step 4: iterate in Figma */
+    .ms-pin { position: absolute; left: 60%; top: 30%; display: flex; align-items: flex-start; gap: 6px; opacity: 0; animation: msPin 24s infinite; z-index: 3; }
+    .ms-pin span { width: 24px; height: 24px; border-radius: 50% 50% 50% 0; background: #fff; border: 2px solid #DE7E98; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #111318; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    .ms-pin p { background: #fff; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 500; color: #242424; box-shadow: 0 4px 12px rgba(0,0,0,.12); white-space: nowrap; }
+    .ms-drag .ms-chev { display: none; }
+    .ms-chev { flex: none; width: 7px; height: 7px; margin: -3px 2px 0 0; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); opacity: 0; animation: msChev 24s infinite; }
+    .ms-iter-sub { display: none !important; }
+    .ms-iter-sub-old { position: absolute; left: 19%; top: 73%; width: 30%; display: grid; gap: 7px; opacity: 0; animation: msIterSub 24s infinite; }
+    .ms-iter-sub u { display: block; height: 6px; border-radius: 3px; background: #D6D2FB; }
+    .ms-iter-sub u:nth-child(2) { width: 80%; } .ms-iter-sub u:nth-child(3) { width: 65%; }
+    .ms-tmsg--iter { animation: tIter 24s infinite; }
+    .ms-cmp { font: 600 10.5px Menlo, Consolas, monospace; color: #4F52B2; background: #E8EBFA; border-radius: 4px; padding: 0 4px; }
+    @keyframes msPin { 0%, 94.17% { opacity: 0; transform: translateY(-6px) scale(.9); } 95.21%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes msChev { 0%, 82.92% { opacity: 0; } 83.75%, 97.5% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes msIterSub { 0%, 84.17% { opacity: 0; transform: translateY(-6px); } 85.83%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @keyframes tIter { 0%, 79.6% { opacity: 0; transform: translateY(8px); } 80.6%, 97.6% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+    /* outcome cards */
+    .ms-wins { display: grid; gap: 24px; margin-top: 48px; }
+    @media (min-width: 900px) { .ms-wins { grid-template-columns: repeat(3, 1fr); } }
+    .ms-wins .nt-tile { background: #fff; border: 1px solid #ECECF2; padding: 32px; }
+    .ms-wins .nt-tile h3 { font-size: 22px; margin: 16px 0 8px; }
+    .ms-wins .nt-tile p { font-size: 15px; color: var(--ink-2); }
+    .ms-wins .ms-icon { background: #5E57FE; }
+    .ms-wins .nt-tile:nth-child(2) .ms-icon { background: #3C8358; } .ms-wins .nt-tile:nth-child(3) .ms-icon { background: #E5A500; }
+    .ms-wins .ms-icon svg { display: block; color: #fff; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ms-drag, .ms-drag__el, .ms-cursor, .ms-drop, .ms-ln--new, .ms-ln--new .ms-type, .ms-caret, .ms-arrow { animation: none !important; }
+      .ms-drag { left: 12%; top: 58%; width: 40%; } .ms-cursor { transform: none; } .ms-ln--new .ms-type { width: auto; } .ms-chat__msg { opacity: 1; } .ms-chat__dots { display: none; } .ms-tmsg { opacity: 1; }
+    }
+
+
+    /* dark band for the Design + Prototype section */
+    .ms-dark { background: var(--dk-bg); color: #fff; }
+    .ms-dark .feature-section__subtitle, .ms-dark .feature-section__title { color: #fff; }
+    .ms-dark .feature-section__subtitle span { color: #A9A6FF; }
+    .ms-dark .ms-lead { color: rgba(255,255,255,.78); }
+    .ms-dark .ms-win { border-color: rgba(255,255,255,.08); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+    .ms-dark .ms-win__label { color: rgba(255,255,255,.7); }
+    .ms-dark .ms-tmsg { background: var(--dk-card); border-color: rgba(255,255,255,.16); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .ms-dark .ms-sync .ms-tmsg b { color: #fff; }
+    .ms-dark .ms-tmsg b em { color: #A19FB8; }
+    .ms-dark .ms-tmsg p { color: rgba(255,255,255,.82); }
+    .ms-dark .ms-sync .ms-tapp { color: #C8C6E0; border-color: rgba(255,255,255,.25); }
+    .ms-dark .ms-cmp { background: rgba(169,166,255,.18); color: #C9C7FF; }
+    .ms-dark .ms-tav i { border-color: var(--dk-solid); }
+    .ms-dark .ms-tav[style] { background: #3B3D5C !important; }
+    .ms-dark .ms-wins .nt-tile { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.16); }
+    .ms-dark .ms-wins .nt-tile h3 { color: #fff; }
+    .ms-dark .ms-wins .nt-tile p { color: rgba(255,255,255,.72); }
+
+    .ms-dark--a { --dk-bg: radial-gradient(900px 420px at 12% 0%, rgba(123,97,255,.45), transparent 60%), radial-gradient(800px 420px at 95% 100%, rgba(232,107,196,.25), transparent 60%), #2B2770; --dk-card: rgba(255,255,255,.1); --dk-solid: #3A3590; }
+    .ms-dark--b { --dk-bg: radial-gradient(900px 420px at 12% 0%, rgba(140,120,255,.55), transparent 60%), radial-gradient(800px 420px at 95% 100%, rgba(232,107,196,.3), transparent 60%), #4B4BB5; --dk-card: rgba(255,255,255,.14); --dk-solid: #5A5AC4; }
+    .ms-dark--c { --dk-bg: linear-gradient(135deg, #5B5FC7 0%, #7B61FF 55%, #B56BE0 100%); --dk-card: rgba(255,255,255,.16); --dk-solid: #7466F0; }
+    .ms-light { background: radial-gradient(900px 420px at 12% 0%, rgba(123,97,255,.18), transparent 60%), radial-gradient(800px 420px at 95% 100%, rgba(232,107,196,.14), transparent 60%), #EAE5FD; }
+    .ms-light .ms-wins .nt-tile { background: rgba(255,255,255,.7); border-color: rgba(255,255,255,.9); }
+    /* light lavender explorations */
+    .lv1 { background: radial-gradient(circle, #CFC7F7 1.3px, transparent 1.4px) 0 0 / 22px 22px, #EFEBFE; }
+    .lv2 { background: transparent; }
+    .lv2 > .container { background: radial-gradient(circle, rgba(123,97,255,.22) 1.3px, transparent 1.4px) 0 0 / 22px 22px, linear-gradient(160deg, #EEE9FF 0%, #E4DDFD 60%, #F3E3F7 100%); border-radius: 40px; padding: 64px 56px !important; box-shadow: inset 0 0 0 1px rgba(123,97,255,.15); }
+    .lv3 { background: linear-gradient(120deg, #DDF3FA 0%, #E9E4FE 45%, #FBE4F3 100%); }
+    .lv4 { background: #F3F0FE; }
+    .lv4 .ms-dc { background: radial-gradient(circle, rgba(255,255,255,.55) 1.3px, transparent 1.4px) 0 0 / 22px 22px, linear-gradient(135deg, #CFC6FA, #E2C9F2); border-radius: 32px; padding: 40px 32px; }
+    .lv4 .ms-win__label { color: #3F3AAE; }
+    .lv1 .ms-wins .nt-tile, .lv3 .ms-wins .nt-tile, .lv4 .ms-wins .nt-tile { background: rgba(255,255,255,.8); }
+    .lv2 .ms-wins .nt-tile { background: rgba(255,255,255,.75); border-color: rgba(255,255,255,.9); }
+    /* X: one message at a time */
+    .one-msg .ms-sync.ms-tchat { display: grid !important; align-content: center; justify-items: center; }
+    .one-msg .ms-tmsg { grid-area: 1 / 1; }
+    .one-msg .ms-tmsg--me { animation-name: tMe1; } .one-msg .ms-tmsg--bot { animation-name: tBot1; }
+    @keyframes tMe1 { 0%, 25.6% { opacity: 0; transform: translateY(8px); } 28%, 47% { opacity: 1; transform: none; } 49%, 100% { opacity: 0; transform: translateY(-8px); } }
+    @keyframes tBot1 { 0%, 49% { opacity: 0; transform: translateY(8px); } 51%, 77% { opacity: 1; transform: none; } 79%, 100% { opacity: 0; transform: translateY(-8px); } }
+    /* Y: desktop scene */
+    .desk { background: #FCFBF9; }
+    .desk .ms-dc { display: block !important; position: relative; border-radius: 28px; padding: 64px 48px 56px; overflow: hidden;
+      background: radial-gradient(700px 400px at 0% 0%, rgba(46,197,230,.35), transparent 60%), radial-gradient(700px 400px at 100% 100%, rgba(232,107,196,.35), transparent 60%), linear-gradient(135deg, #CFE9FB, #D9D0FB 50%, #F2D3EC); }
+    .desk .ms-dc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; background: rgba(255,255,255,.45); }
+    .desk .ms-dc > div:first-child { width: 58%; position: relative; animation: zFig 24s infinite; }
+    .desk .ms-dc > div:last-child { width: 58%; margin: -230px 0 0 auto; position: relative; animation: zCode 24s infinite; }
+    .desk .ms-dc > div:first-child .ms-win, .desk .ms-dc > div:last-child .ms-win { transition: box-shadow .3s; }
+    @keyframes zFig { 0%, 27% { z-index: 2; filter: none; } 28%, 77% { z-index: 1; filter: saturate(.9) brightness(.97); } 78%, 100% { z-index: 2; filter: none; } }
+    @keyframes zCode { 0%, 27% { z-index: 1; filter: saturate(.9) brightness(.97); } 28%, 77% { z-index: 2; filter: none; } 78%, 100% { z-index: 1; filter: saturate(.9) brightness(.97); } }
+    .desk .ms-win__label { display: none; }
+    .desk .ms-sync.ms-tchat { position: absolute; left: 48px; bottom: 40px; z-index: 3; display: grid !important; }
+    .desk .ms-tmsg { grid-area: 1 / 1; width: 280px; box-shadow: 0 16px 40px rgba(17,19,24,.22); }
+    .desk .ms-tmsg--me { animation-name: tMe1; } .desk .ms-tmsg--bot { animation-name: tBot1; }
+    .desk .ms-dir { display: none; }
+    @media (max-width: 999px) {
+      .desk .ms-dc { padding: 40px 16px 24px; }
+      .desk .ms-dc > div:first-child, .desk .ms-dc > div:last-child { width: 100%; margin: 0; animation: none; }
+      .desk .ms-dc > div:last-child { margin-top: 16px; }
+      .desk .ms-sync.ms-tchat { position: static; margin: 16px 0; justify-items: stretch; }
+      .desk .ms-tmsg { width: 100%; }
+      .ms-pin { left: 26%; top: 36%; }
+    }
+
+    /* ===== app switcher layout ===== */
+    .ms-sw { display: grid !important; grid-template-columns: minmax(0, 1fr) 300px !important; gap: 24px; align-items: stretch;
+      border-radius: 28px; padding: 40px 32px; overflow: hidden;
+      background: #EAE5FD; }
+    .sw-stage { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .sw-view { position: relative; height: 460px; perspective: 1800px; perspective-origin: 40% 50%; outline: none; cursor: grab; touch-action: pan-y; }
+    .sw-view:active { cursor: grabbing; }
+    .sw-view:focus-visible { box-shadow: 0 0 0 3px #5B5FC7; border-radius: 20px; }
+    .sw-card { position: absolute; left: 14%; top: 30px; width: 70%; transform-origin: 50% 50%;
+      transition: transform .8s cubic-bezier(.22,1,.36,1), opacity .6s, filter .6s; will-change: transform; }
+    .sw-card .ms-win { box-shadow: 0 30px 70px rgba(30,20,90,.28); }
+    .sw-app { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #242424; }
+    .sw-ico { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+    .sw-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+    .sw-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,.75); color: #242424; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .sw-btn:hover { background: #fff; }
+    .sw-btn:focus-visible { outline: 3px solid #5B5FC7; outline-offset: 2px; }
+    .sw-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(36,36,36,.25); transition: width .3s, background .3s; }
+    .sw-dot.on { width: 22px; background: #5B5FC7; }
+    .ms-sync.sw-chat { display: flex !important; flex-direction: column; justify-content: flex-start; gap: 12px !important; align-items: stretch; align-self: stretch;
+      background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; padding: 16px; backdrop-filter: blur(8px); }
+    .sw-chat .sw-chat__head { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #4F52B2; }
+    .sw-chat .ms-tmsg { width: 100%; }
+    .sw-chat .ms-dir { display: none; }
+    @media (max-width: 999px) {
+      .ms-sw { grid-template-columns: 1fr !important; padding: 24px 14px; }
+      .sw-view { height: auto; perspective: none; cursor: auto; }
+      .sw-card { position: relative; left: 0; top: 0; width: 100%; transform: none !important; opacity: 1 !important; filter: none !important; margin-bottom: 20px; }
+      .sw-nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sw-card { transition: none; } }
+
+    /* comment compose box in the Comments panel */
+    .sw-chat .sw-list { display: grid; gap: 12px; }
+    .sw-compose { margin-top: auto; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E1E1EA; border-radius: 10px; padding: 8px 8px 8px 12px; position: relative; }
+    .sw-field { flex: 1; min-height: 18px; font-size: 12px; line-height: 1.45; }
+    .ms-sync .sw-compose .sw-text.is-ph, .ms-chat__input.is-ph { color: #9A9AA8; }
+    .ms-chat__input { line-height: 1.45; }
+    .ms-chat__input.has-text { color: #E6E8F0; }
+    .ms-sync .sw-compose span { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 400; color: #242424; }
+    .ms-sync .sw-compose .sw-ph { color: #9A9AA8; }
+    .sw-ty { overflow: hidden; width: 0; }
+    .sw-send { flex: none; width: 26px; height: 26px; border-radius: 7px; border: none; background: #E8EBFA; color: #5B5FC7; display: grid; place-items: center; }
+    /* Lina's cursor travels across the whole scene */
+    .ms-sw { position: relative; }
+    .ms-sw .ms-cursor { display: none; }
+    .sw-cursor { position: absolute; left: 0; top: 0; width: 24px; height: 24px; z-index: 50; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); will-change: transform; }
+    .sw-cursor svg { display: block; transition: transform .12s; }
+    .sw-cursor.click svg { transform: scale(.8); }
+    .sw-cursor b { position: absolute; left: 22px; top: 20px; background: #DE7E98; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+    .sw-key { position: absolute; left: 0; top: 0; z-index: 51; pointer-events: none; background: #fff; color: #242424; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; border: 1px solid #D1D1DB; border-bottom-width: 3px; box-shadow: 0 6px 16px rgba(0,0,0,.18); opacity: 0; transition: opacity .15s, transform .15s; }
+    .sw-key.on { opacity: 1; }
+    .sw-ripple { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid #5B5FC7; z-index: 49; pointer-events: none; opacity: 0; }
+    .sw-ripple.go { animation: swRip .5s ease-out; }
+    @keyframes swRip { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+    @media (max-width: 999px) { .sw-cursor, .sw-ripple, .sw-key { display: none; } .ms-sw .ms-cursor { display: block; } }
+    @media (prefers-reduced-motion: reduce) { .sw-cursor, .sw-ripple { display: none; } .sw-ty { animation: none; } }
+    /* Figma: select the whole frame after the drop */
+    .ms-frame { animation: msFrameSel 24s infinite; }
+    .ms-frame::after { content: "360 × 640"; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); background: #0D99FF; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; opacity: 0; animation: msFrameTag 24s infinite; }
+    .ms-drag__el { animation: msPop 24s infinite, msElSel 24s infinite; }
+    @keyframes msFrameSel { 0%, 16.25% { box-shadow: 0 2px 8px rgba(0,0,0,.06); } 16.46%, 80% { box-shadow: 0 0 0 2px #0D99FF, 0 2px 8px rgba(0,0,0,.06); } 80.21%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,.06); } }
+    @keyframes msFrameTag { 0%, 16.25% { opacity: 0; } 16.46%, 80% { opacity: 1; } 80.21%, 100% { opacity: 0; } }
+    @keyframes msElSel { 0%, 16.25% { outline-color: #0D99FF; } 16.46%, 97.5% { outline-color: transparent; } 100% { outline-color: #0D99FF; } }
+    /* right panel: steps + thoughts */
+    .sw-steps { align-self: center; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); border-radius: 20px; padding: 18px; backdrop-filter: blur(8px); }
+    .sw-steps__head { font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #242424; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .sw-steps__head span { font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #7A7A90; font-style: italic; }
+    .sw-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .sw-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; opacity: .5; transition: opacity .4s, background .4s, box-shadow .4s; }
+    .sw-step b { display: block; font-size: 15px; font-weight: 600; color: #242424; line-height: 28px; }
+    .sw-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(36,36,36,.08); color: #444; display: grid; place-items: center; font-size: 13px; font-weight: 600; transition: background .4s, color .4s; }
+    .sw-num i { font-style: normal; } .sw-num svg { display: none; }
+    .sw-thought { font-size: 12px; line-height: 16px; color: #5B5B70; font-style: normal; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .5s, opacity .4s, margin .4s; }
+    .sw-step.is-on { opacity: 1; background: #fff; box-shadow: 0 8px 24px rgba(30,20,90,.12); padding: 12px 16px; }
+    .sw-step.is-on b { line-height: 24px; }
+    .sw-step.is-on .sw-num { background: #5B5FC7; color: #fff; }
+    .sw-step.is-on .sw-thought { max-height: 80px; opacity: 1; margin-top: 4px; }
+    .sw-step.is-done { opacity: .8; }
+    .sw-step.is-done .sw-num { background: #13A10E; color: #fff; }
+    .sw-step.is-done .sw-num i { display: none; } .sw-step.is-done .sw-num svg { display: block; }
+    @media (max-width: 999px) { .sw-step { opacity: 1; } .sw-thought { max-height: none; opacity: 1; } }
+
+    /* Iterate: duplicate the frame (Option-drag) into "Sidebar v2" */
+    .ms-frame2 { left: 54%; animation: msF2 24s infinite, msF2Sel 24s infinite; opacity: 0; }
+    .ms-frame2::before { content: "Sidebar v2"; }
+    .ms-frame2::after { display: none; }
+    .ms-f2g { position: absolute; left: 7%; width: 86%; top: 57%; height: 13%; background: #5E57FE; border-radius: 8px; display: flex; align-items: center; gap: 8%; padding: 0 8%; }
+    .ms-f2g i { width: 18px; height: 18px; border-radius: 5px; background: rgba(255,255,255,.35); flex: none; }
+    .ms-f2g u { flex: 1; height: 7px; border-radius: 4px; background: rgba(255,255,255,.7); }
+    .ms-f2chev { flex: none; width: 7px; height: 7px; margin: -3px 2px 0 0; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); opacity: 0; animation: msF2Exp 24s infinite; }
+    .ms-f2sub { position: absolute; left: 16%; width: 74%; top: 72%; display: grid; gap: 5px; }
+    .ms-f2sub .c { display: flex; align-items: center; gap: 7px; height: 15px; padding: 0 4px; border-radius: 4px; opacity: 0; }
+    .ms-f2sub .c i { width: 10px; height: 10px; border-radius: 50%; background: #E8EBFA; flex: none; }
+    .ms-f2sub .c u { flex: 1; height: 5px; border-radius: 3px; background: #D6D2FB; }
+    .ms-f2sub .c:nth-child(1) { animation: msC1 24s infinite; } .ms-f2sub .c:nth-child(2) { animation: msC2 24s infinite; } .ms-f2sub .c:nth-child(3) { animation: msC3 24s infinite; }
+    .ms-f2sub .c:nth-child(2) u { max-width: 80%; } .ms-f2sub .c:nth-child(3) u { max-width: 65%; }
+    @keyframes msF2 { 0%, 80% { opacity: 0; transform: translateX(-118%); } 80.21% { opacity: .55; transform: translateX(-118%); } 82.92% { opacity: .55; transform: none; } 83.33%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes msF2Sel { 0%, 80% { box-shadow: 0 0 0 2px #0D99FF; } 83.33% { box-shadow: 0 0 0 2px #0D99FF, 0 2px 8px rgba(0,0,0,.06); } 85.83%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,.06); } }
+    @keyframes msC1 { 0%, 87.5% { opacity: 0; transform: scale(.85); box-shadow: none; } 88% { opacity: 1; transform: scale(1.04); box-shadow: 0 0 0 1.5px #9747FF; } 88.96% { transform: none; box-shadow: 0 0 0 1.5px #9747FF; } 90%, 97.5% { opacity: 1; transform: none; box-shadow: none; } 100% { opacity: 0; } }
+    @keyframes msC2 { 0%, 89.58% { opacity: 0; transform: scale(.85); box-shadow: none; } 90.08% { opacity: 1; transform: scale(1.04); box-shadow: 0 0 0 1.5px #9747FF; } 91.04% { transform: none; box-shadow: 0 0 0 1.5px #9747FF; } 92.08%, 97.5% { opacity: 1; transform: none; box-shadow: none; } 100% { opacity: 0; } }
+    @keyframes msC3 { 0%, 91.67% { opacity: 0; transform: scale(.85); box-shadow: none; } 92.17% { opacity: 1; transform: scale(1.04); box-shadow: 0 0 0 1.5px #9747FF; } 93.12% { transform: none; box-shadow: 0 0 0 1.5px #9747FF; } 94.17%, 97.5% { opacity: 1; transform: none; box-shadow: none; } 100% { opacity: 0; } }
+    @keyframes msF2Exp { 0%, 86.25% { opacity: 0; transform: translateY(-4px); } 87.5%, 97.5% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ms-frame2, .ms-f2chev, .ms-f2sub .c { animation: none !important; opacity: 1; } }
+    .ms-sw { padding-bottom: 56px !important; }
+    .sw-note { position: absolute; left: 32px; bottom: 16px; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: rgba(36,36,36,.62); max-width: 60%; }
+    .sw-note svg { flex: none; }
+    @media (max-width: 999px) { .sw-note { position: static; max-width: none; margin-top: 4px; order: 3; } .sw-steps { order: 2; } .sw-stage { order: 1; } }
+    /* outcome card options (solid colors) */
+    .c2 .ms-wins .nt-tile { border: none; }
+    .c2 .ms-wins .nt-tile:nth-child(1) { background: #E6EFF8; } .c2 .ms-wins .nt-tile:nth-child(1) .ms-icon { background: #2E7CC4 !important; }
+    .c2 .ms-wins .nt-tile:nth-child(2) { background: #FBF1DC; } .c2 .ms-wins .nt-tile:nth-child(2) .ms-icon { background: #E5A500 !important; }
+    .c2 .ms-wins .nt-tile:nth-child(3) { background: #FBEAEA; } .c2 .ms-wins .nt-tile:nth-child(3) .ms-icon { background: #DE7E98 !important; }
+    .c3 .ms-wins .nt-tile { background: #F5F3FE; border: none; border-top: 5px solid #5B5FC7; }
+    .c3 .ms-wins .ms-icon { background: #5B5FC7 !important; }
+
+    /* ===== 05 Design Decisions: badges (B) and sketches (C) ===== */
+    .dd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dd-badge { display: none; align-items: baseline; gap: 6px; background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: #44484F; white-space: nowrap; }
+    .dd-badge b { font-size: 18px; font-weight: 700; color: #8A5A00; }
+    .dd-b .dd-badge, .dd-c .dd-badge { display: inline-flex; }
+    .dd-sketch { display: none; background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 20px; height: 168px; box-sizing: border-box; }
+    .dd-c .dd-sketch { display: block; }
+    .dd-sketch--split { display: none; gap: 12px; background: transparent; padding: 0; }
+    .dd-c .dd-sketch--split { display: grid; grid-template-columns: 1fr 1fr; }
+    .sk-win { display: grid; gap: 8px; align-content: start; position: relative; }
+    .sk-half { background: #fff; border-radius: 18px; padding: 14px; }
+    .sk-field { display: flex; align-items: center; gap: 8px; height: 24px; border: 1.5px solid #D6D2FB; border-radius: 8px; padding: 0 8px; }
+    .sk-field u, .dd-row u { display: block; height: 7px; border-radius: 4px; background: #E3E3EC; flex: 1; max-width: 100%; }
+    .sk-field u { flex: none; }
+    .sk-lbl { width: 8px; height: 8px; border-radius: 2px; background: #5B5FC7; }
+    .sk-mag { width: 9px; height: 9px; border: 2px solid #9A9AA8; border-radius: 50%; }
+    .sk-chips { display: flex; gap: 6px; }
+    .sk-chips span { width: 64px; height: 18px; border-radius: 999px; background: #5B5FC7; opacity: .9; }
+    .sk-chips span + span { width: 50px; }
+    .dd-row { display: flex; align-items: center; gap: 8px; height: 22px; }
+    .sk-check { width: 13px; height: 13px; border-radius: 4px; border: 1.5px solid #B9B6D9; flex: none; }
+    .sk-check.on { background: #5B5FC7; border-color: #5B5FC7; }
+    .sk-av { width: 18px; height: 18px; border-radius: 50%; background: #E8EBFA; flex: none; }
+    .sk-meta { display: flex; gap: 4px; margin-left: auto; font-style: normal; }
+    .sk-meta i { width: 22px; height: 14px; border-radius: 999px; background: #FBF1DC; border: 1.5px solid #E5A500; }
+    .sk-meta i + i { width: 16px; } .sk-meta i + i + i { width: 26px; }
+    .sk-menu { position: absolute; right: 6px; top: 26px; width: 58%; background: #fff; border-radius: 10px; box-shadow: 0 8px 20px rgba(17,19,24,.14); padding: 8px; display: grid; gap: 7px; }
+    .sk-menu u { display: block; height: 7px; border-radius: 4px; background: #E3E3EC; }
+    .sk-menu u.on { background: #5B5FC7; }
+    .sk-btn { justify-self: end; width: 56px; height: 20px; border-radius: 8px; background: #5B5FC7; margin-top: 4px; }
+    .dd-top { min-height: 32px; }
+    .dd-b .ms-designed > .nt-label, .dd-c .ms-designed > .nt-label { min-height: 32px; display: flex; align-items: center; }
+    .dd-sketch { height: 176px; }
+    .dd-c .dd-badge { display: none; }
+    .dd-stat { display: none; }
+    .dd-c .ms-learned { display: flex; flex-direction: column; }
+    .dd-c .dd-stat { display: flex; align-items: baseline; gap: 12px; margin-top: auto; padding-top: 24px; border-top: 1.5px dashed rgba(138,90,0,.25); }
+    .dd-stat b { font-size: 44px; font-weight: 700; color: #8A5A00; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+    .dd-stat span { font-size: 14px; color: #6B5A3A; line-height: 1.4; }
+
+    /* ===== 03 Exploration & Design Decisions ===== */
+    .ex-phases { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: none; }
+    .ex-phases li { display: flex; align-items: center; gap: 12px; background: #F5F3FE; border-radius: 16px; padding: 14px 16px; font-size: 15px; font-weight: 600; color: #242424; position: relative; }
+    .ex-phases li b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #5B5FC7; color: #fff; display: grid; place-items: center; font-size: 14px; }
+    .ex-block { margin-top: 64px; }
+    .ex-kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5B5FC7; }
+    .ex-kicker span { width: 22px; height: 22px; border-radius: 50%; background: #EAE5FD; color: #3F3AAE; display: grid; place-items: center; letter-spacing: 0; }
+    .ex-h { font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; margin: 8px 0 0; line-height: 1.3; }
+    .ex-p { max-width: 860px; margin-top: 12px !important; color: #44484F; }
+    .ex-why b { color: #111318; }
+    /* storyboard */
+    .ex-story { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+    .ex-story figure { margin: 0; background: #FBF1DC; border-radius: 22px; padding: 16px; }
+    .ex-story figcaption { display: flex; gap: 8px; margin-top: 12px; font-size: 14px; line-height: 1.45; color: #44484F; }
+    .ex-story figcaption b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #8A5A00; color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .sb { height: 120px; background: #fff; border-radius: 14px; position: relative; overflow: hidden; }
+    .sb1 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px; }
+    .sb1 i { border-radius: 8px; background: #E8EBFA; }
+    .sb1 i:nth-child(2), .sb1 i:nth-child(6), .sb1 i:nth-child(7) { background: #FBEAEA; }
+    .sb2 { padding: 16px; display: grid; gap: 10px; align-content: start; }
+    .sb2 u { display: block; height: 10px; border-radius: 5px; background: #E3E3EC; }
+    .sb2 u:nth-child(2) { width: 70%; } .sb2 u:nth-child(3) { width: 85%; }
+    .sb2 em { position: absolute; right: 18px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; background: #5B5FC7; color: #fff; display: grid; place-items: center; }
+    .sb3 { display: grid; place-items: center; }
+    .sb3 span { width: 70%; border: 2px dashed #5B5FC7; border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+    .sb3 span i { height: 10px; border-radius: 5px; background: #EAE5FD; }
+    .sb4 { padding: 16px; display: grid; gap: 10px; align-content: center; }
+    .sb4 u { display: block; height: 12px; border-radius: 6px; background: #EEEFF3; }
+    .sb4 u.on { background: #5B5FC7; width: 80%; }
+    /* control spectrum */
+    .ex-control { margin-top: 24px; background: #F5F3FE; border-radius: 24px; padding: 28px; }
+    .ex-track { position: relative; height: 6px; border-radius: 3px; background: #D6D2FB; margin: 6px 16.6% 24px; display: flex; justify-content: space-between; align-items: center; }
+    .ex-track i { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #B9B4F2; }
+    .ex-track i.on { width: 24px; height: 24px; background: #5B5FC7; border-color: #fff; box-shadow: 0 0 0 3px #5B5FC7; }
+    .ex-stops, .ex-ai { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ex-ai { margin-top: 24px; }
+    .ex-stop, .ex-opt { text-align: center; padding: 16px; border-radius: 16px; position: relative; }
+    .ex-opt { background: #F5F3FE; text-align: left; padding: 22px; }
+    .ex-stop b, .ex-opt b { display: block; font-size: 17px; font-weight: 600; color: #8A8A99; }
+    .ex-stop span, .ex-opt span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #8A8A99; }
+    .ex-stop.on, .ex-opt.on { background: #fff; box-shadow: 0 10px 28px rgba(30,20,90,.10); }
+    .ex-opt.on { background: #5B5FC7; box-shadow: none; }
+    .ex-stop.on b { color: #111318; } .ex-stop.on span { color: #44484F; }
+    .ex-opt.on b, .ex-opt.on span { color: #fff; }
+    .ex-stop em, .ex-opt em { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 12px; font-weight: 600; background: #13A10E; color: #fff; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .ex-opt em { left: 22px; transform: none; }
+    .ex-factors { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+    .ex-flabel { font-size: 13px; font-weight: 600; color: #5B5FC7; margin-right: 4px; }
+    .ex-f { display: inline-flex; align-items: center; gap: 8px; background: #FBF1DC; color: #6B4A00; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; }
+    .ex-f svg { width: 18px; height: 18px; }
+    @media (max-width: 899px) {
+      .ex-phases { grid-template-columns: 1fr 1fr; }
+      .ex-story { grid-template-columns: 1fr 1fr; }
+      .ex-stops, .ex-ai { grid-template-columns: 1fr; gap: 20px; }
+      .ex-track { display: none; }
+    }
+
+    /* stacked exploration cards */
+    .ex-stack { display: grid; gap: 16px; margin-top: 32px; }
+    .ex-card { display: grid; grid-template-columns: 220px 1fr; gap: 32px; background: #F5F3FE; border-radius: 24px; padding: 28px 32px; }
+    .ex-card__side { display: flex; flex-direction: column; gap: 12px; }
+    .ex-num { width: 36px; height: 36px; border-radius: 50%; background: #5B5FC7; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+    .ex-phase { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5B5FC7; }
+    .ex-card__main h3 { font-size: 22px; font-weight: 600; margin: 0 0 10px; line-height: 1.3; color: #111318; }
+    .ex-card__main p { font-size: 16px; line-height: 1.6; color: #44484F; margin: 0; max-width: 820px; }
+    .ex-card__main p b { color: #111318; }
+    .ex-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+    .ex-chip { font-size: 14px; font-weight: 500; color: #6B6B80; background: #fff; border-radius: 999px; padding: 7px 14px; }
+    .ex-chip.on { background: #5B5FC7; color: #fff; font-weight: 600; }
+    @media (max-width: 899px) { .ex-card { grid-template-columns: 1fr; gap: 14px; padding: 22px; } .ex-card__side { flex-direction: row; align-items: center; } }
+
+    /* exploration layout variants */
+    .exl-grid .ex-stack { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .exl-grid .ex-card { grid-template-columns: 1fr; gap: 14px; }
+    .exl-grid .ex-card__side { flex-direction: row; align-items: center; }
+    .exl-time .ex-stack { gap: 0; position: relative; padding-left: 8px; }
+    .exl-time .ex-card { background: transparent; border-radius: 0; padding: 0 0 40px 0; grid-template-columns: 52px 1fr; gap: 20px; position: relative; }
+    .exl-time .ex-card::before { content: ""; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: #D6D2FB; }
+    .exl-time .ex-card:last-child::before { display: none; }
+    .exl-time .ex-phase { display: none; }
+    .exl-time .ex-card__main h3::before { content: attr(data-phase); display: block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5B5FC7; margin-bottom: 4px; }
+    .exl-time .ex-chip { background: #F5F3FE; }
+    .exl-time .ex-chip.on { background: #5B5FC7; }
+    .ex-tabs { display: none; }
+    .exl-tabs .ex-wrap { display: grid; grid-template-columns: 260px 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+    .exl-tabs .ex-tabs { display: grid; gap: 8px; }
+    .exl-tabs .ex-tab { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; border: none; background: transparent; font: 600 15px Poppins, sans-serif; color: #6B6B80; text-align: left; cursor: pointer; }
+    .exl-tabs .ex-tab b { width: 30px; height: 30px; border-radius: 50%; background: #EAE5FD; color: #3F3AAE; display: grid; place-items: center; flex: none; }
+    .exl-tabs .ex-tab.on { background: #F5F3FE; color: #111318; }
+    .exl-tabs .ex-tab.on b { background: #5B5FC7; color: #fff; }
+    .exl-tabs .ex-tab:focus-visible { outline: 3px solid #5B5FC7; outline-offset: 2px; }
+    .exl-tabs .ex-stack { margin-top: 0; }
+    .exl-tabs .ex-card { display: none; grid-template-columns: 1fr; min-height: 260px; }
+    .exl-tabs .ex-card.on { display: grid; }
+    .exl-tabs .ex-card__side { display: none; }
+    @media (max-width: 899px) {
+      .exl-grid .ex-stack { grid-template-columns: 1fr; }
+      .exl-tabs .ex-wrap { grid-template-columns: 1fr; }
+      .exl-tabs .ex-tabs { display: none; } .exl-tabs .ex-card { display: grid; } .exl-tabs .ex-card__side { display: flex; }
+    }
+
+    /* expandable vertical timeline (index-list style from the homepage exploration) */
+    .ex-acc { margin-top: 32px; border-top: 1px solid #111318; position: relative; }
+    .ex-item { border-bottom: 1px solid #111318; position: relative; transition: background .45s ease; }
+    .ex-item::before { content: ""; position: absolute; left: 37px; top: 0; bottom: 0; width: 2px; background: #D6D2FB; z-index: 0; }
+    .ex-item:first-child::before { top: 50%; } .ex-item:last-child::before { bottom: auto; height: 36px; }
+    .ex-item.open { background: #EAE5FD; }
+    .ex-item.open::before { background: #B9B4F2; }
+    .ex-head { width: 100%; display: grid; grid-template-columns: 52px 1fr 32px; align-items: center; gap: 24px; padding: 26px 20px 26px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; position: relative; z-index: 1; }
+    .ex-head:focus-visible { outline: 2px solid #111318; outline-offset: -2px; }
+    .ex-node { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid #5B5FC7; color: #5B5FC7; display: grid; place-items: center; font-weight: 600; font-size: 15px; transition: background .3s, color .3s; }
+    .ex-item.open .ex-node { background: #5B5FC7; color: #fff; }
+    .ex-titles { display: grid; gap: 4px; }
+    .ex-titles .ex-phase { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5B5FC7; }
+    .ex-q { font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; line-height: 1.3; color: #111318; }
+    .ex-arr { justify-self: end; transition: transform .45s cubic-bezier(.22,.61,.36,1); }
+    .ex-item.open .ex-arr { transform: rotate(90deg); }
+    .ex-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22,.61,.36,1); position: relative; z-index: 1; }
+    .ex-item.open .ex-body { grid-template-rows: 1fr; }
+    .ex-body__in { overflow: hidden; padding: 0 76px 0 96px; }
+    .ex-item.open .ex-body__in { padding-bottom: 28px; }
+    .ex-body__in p { font-size: 16px; line-height: 1.6; color: #44484F; margin: 0; max-width: 860px; }
+    .ex-body__in p b { color: #111318; }
+    .ex-item .ex-chip:not(.on) { background: #fff; }
+    @media (max-width: 899px) {
+      .ex-head { grid-template-columns: 40px 1fr 24px; gap: 14px; padding: 20px 12px; }
+      .ex-item::before { left: 30px; }
+      .ex-body__in { padding: 0 16px 0 66px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ex-body, .ex-arr, .ex-item { transition: none; } }
+
+    /* ---- expandable variants ---- */
+    /* B: rail + ring stops + cards (design-system pattern) */
+    .acc-rail { border-top: none; display: grid; gap: 16px; padding-left: 104px; counter-reset: st; }
+    .acc-rail::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 28px; background: #959595; }
+    .acc-rail .ex-item { border: none; background: #F5F3FE; border-radius: 28px; counter-increment: st; }
+    .acc-rail .ex-item::before { left: -96px; top: 24px; bottom: auto; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-sizing: border-box; border: 11px solid #9B97DE; z-index: 2; transition: border-color .3s, background .3s; }
+    .acc-rail .ex-item:first-child::before, .acc-rail .ex-item:last-child::before { top: 24px; height: 56px; bottom: auto; }
+    .acc-rail .ex-item.open { background: #EAE5FD; }
+    .acc-rail .ex-item.open::before { border-color: #5B5FC7; background: #fff; box-shadow: inset 0 0 0 6px #EAE5FD; }
+    .acc-rail .ex-node { display: none; }
+    .acc-rail .ex-head { grid-template-columns: 1fr 32px; padding: 26px 28px; }
+    .acc-rail .ex-q::before { content: counter(st) ". "; }
+    .acc-rail .ex-body__in { padding: 0 72px 0 28px; }
+    /* C: separate cards */
+    .acc-cards { border-top: none; display: grid; gap: 14px; }
+    .acc-cards .ex-item { border: none; background: #F5F3FE; border-radius: 24px; }
+    .acc-cards .ex-item::before { display: none; }
+    .acc-cards .ex-item.open { background: #fff; box-shadow: 0 14px 40px rgba(30,20,90,.10); outline: 1.5px solid #EAE5FD; }
+    .acc-cards .ex-head { padding: 24px 28px; }
+    .acc-cards .ex-body__in { padding: 0 76px 0 104px; }
+    /* D: big-number dividers */
+    .acc-num { border-top: 1px solid #DCDCE6; counter-reset: st; }
+    .acc-num .ex-item { border-bottom: 1px solid #DCDCE6; counter-increment: st; }
+    .acc-num .ex-item::before { display: none; }
+    .acc-num .ex-item.open { background: transparent; }
+    .acc-num .ex-node { display: none; }
+    .acc-num .ex-head { grid-template-columns: 110px 1fr 32px; padding: 30px 8px; }
+    .acc-num .ex-head::before { content: "0" counter(st); font-size: 56px; font-weight: 600; line-height: 1; color: #D6D2FB; letter-spacing: -.02em; transition: color .3s; }
+    .acc-num .ex-item.open .ex-head::before { color: #5B5FC7; }
+    .acc-num .ex-body__in { padding: 0 76px 0 142px; }
+    .acc-num .ex-item .ex-chip:not(.on) { background: #F5F3FE; }
+    @media (max-width: 899px) {
+      .acc-rail { padding-left: 64px; } .acc-rail::before { left: 16px; width: 16px; }
+      .acc-rail .ex-item::before { left: -60px; width: 40px; height: 40px; border-width: 8px; }
+      .acc-num .ex-head { grid-template-columns: 64px 1fr 24px; } .acc-num .ex-head::before { font-size: 36px; }
+      .acc-num .ex-body__in, .acc-cards .ex-body__in { padding: 0 16px 0 20px; }
+    }
+
+    /* PREVIEW ONLY: style switcher */
+    .ex-sec { position: relative; }
+    .ex-switch { position: sticky; top: 90px; z-index: 20; display: flex; align-items: center; gap: 4px; width: max-content; margin: 24px 0 -8px auto; background: #111318; border-radius: 999px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .ex-switch span { font-size: 12px; font-weight: 600; color: #9A9AA8; padding: 0 8px 0 10px; }
+    .ex-switch button { border: none; background: transparent; color: #E6E8F0; font: 500 13px Poppins, sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .ex-switch button:hover { background: rgba(255,255,255,.1); }
+    .ex-switch button.on { background: #fff; color: #111318; font-weight: 600; }
+    .ex-switch button:focus-visible { outline: 2px solid #A9A6FF; outline-offset: 1px; }
+
+    /* D variants with a Teams flavor */
+    .acc-d1 .ex-head::before, .acc-d2 .ex-head::before { content: counter(st); width: 64px; height: 64px; display: grid; place-items: center; font-size: 30px; line-height: 1; letter-spacing: 0; justify-self: start; transition: background .3s, color .3s; }
+    .acc-d1 .ex-head::before { border-radius: 18px; background: #EAE5FD; color: #5B5FC7; }
+    .acc-d1 .ex-item.open .ex-head::before { background: #5B5FC7; color: #fff; }
+    .acc-d2 .ex-head::before { border-radius: 50%; background: #EAE5FD; color: #5B5FC7; }
+    .acc-d2 .ex-item.open .ex-head::before { background: #5B5FC7; color: #fff; }
+    .acc-d2 .ex-head::after { content: ""; position: absolute; left: 58px; top: calc(50% + 14px); width: 16px; height: 16px; border-radius: 50%; background: #C8C6C4; border: 3px solid #FCFBF9; }
+    .acc-d2 .ex-item.open .ex-head::after { background: #92C353; }
+    .acc-d1 .ex-head, .acc-d2 .ex-head { grid-template-columns: 88px 1fr 32px; }
+    .acc-d1 .ex-body__in, .acc-d2 .ex-body__in { padding-left: 120px; }
+    .acc-d3 .ex-item { position: relative; }
+    .acc-d3 .ex-item.open { background: #F5F3FE; }
+    .acc-d3 .ex-item.open::after { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 4px; background: #5B5FC7; }
+    .acc-d3 .ex-head { padding-left: 24px; }
+    .acc-d3 .ex-body__in { padding-left: 158px; }
+
+    /* design goal variants */
+    .ms-goal2__n i { font-style: normal; } .ms-goal2__ic { display: none; }
+    .g1 .ms-goal2__n { background: #F6E3BC; color: #6B4A00; }
+    .g2 .ms-goal2 { background: transparent; border-radius: 0; padding: 18px 4px; border-top: 1px solid rgba(138,90,0,.18); grid-template-columns: 40px 1fr; }
+    .g2 .ms-opp__goals .nt-label + .ms-goal2 { border-top: none; }
+    .g2 .ms-goal2__n { background: none; width: auto; height: auto; color: #8A5A00; font-size: 15px; justify-content: start; }
+    .g2 .ms-goal2__n i::before { content: "0"; }
+    .g2 .ms-opp__goals { gap: 0; }
+    .g3 .ms-goal2__n { background: #F6E3BC; color: #8A5A00; }
+    .g4 .ms-goal2__n { background: #5B5FC7; color: #fff; }
+    .g3 .ms-goal2__n i { display: none; } .g3 .ms-goal2__ic { display: block; }
+
+    /* keep the evidence board a constant height: reserve space for every insight, only fade it */
+    .ms-clue__insight { max-height: none !important; padding-top: 14px !important; opacity: 0; border-top: 1px dashed transparent !important; transition: opacity .45s, border-color .45s !important; }
+    .ms-clue.is-on .ms-clue__insight { opacity: 1; border-top-color: #CFC6F7 !important; }
+    .ms-clues { align-items: stretch; }
+    .ms-reflection-card--wide { grid-column: 1 / -1; }
+  </style>
+<style>
+.vv{border-top:2px dashed #ddd}.vv .vtag{display:inline-block;background:#1F1F2E;color:#fff;font-size:13px;padding:6px 12px;border-radius:999px;margin:0 0 24px}
+.vv h3{font-size:19px;margin:8px 0 6px;font-weight:600}.vv p{font-size:15px;line-height:1.55;color:#44484F;margin:0}
+.mA-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.mA-step{background:#fff;border:1.5px solid #EDE9F8;border-radius:20px;padding:24px;position:relative}
+.mA-ic{width:44px;height:44px;border-radius:12px;background:#EAE5FD;color:#5B3FD1;display:grid;place-items:center;font-size:22px}
+.mA-step:nth-child(2) .mA-ic{background:#FBF1DC;color:#B07A00}.mA-step:nth-child(3) .mA-ic{background:#E6EFF8;color:#2E7CC4}.mA-step:nth-child(4) .mA-ic{background:#FBEAEA;color:#C4567A}
+.mA-n{position:absolute;top:24px;right:24px;font-weight:700;color:#C9C3E3}
+.m-land{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;background:#EAE5FD;border-radius:24px;padding:24px 28px;margin-top:20px}
+.m-land h3{color:#3D2A9E;margin-top:4px}
+.mB-stat{background:#fff;border-radius:16px;padding:16px 22px;display:flex;flex-direction:column;gap:4px;min-width:150px}
+.mB-stat b{font-size:32px;color:#5B3FD1;line-height:1}.mB-stat span{font-size:13px;color:#5B5B70}
+.mD-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:8px;align-items:stretch}
+.mD-doc{background:#fff;border:1.5px solid #EDE9F8;border-radius:20px;overflow:hidden;transform:rotate(-1deg);box-shadow:0 10px 30px rgba(60,40,140,.06)}
+.mD-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:#F7F5FF;border-bottom:1.5px solid #EDE9F8}.mD-bar i{width:10px;height:10px;border-radius:50%;background:#DDD6F5}.mD-bar span{margin-left:8px;font-size:12px;color:#6B6B80}
+.mD-body{padding:22px 26px}.mD-h{font-size:18px;font-weight:600;color:#1F1F2E;margin-bottom:14px}
+.mD-sec{padding:10px 0;border-top:1px solid #F0EDF9}.mD-sec b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B3FD1;margin-bottom:6px}
+.mD-sec u{display:block;height:8px;border-radius:4px;background:#EEEAF8;margin:6px 0;text-decoration:none}.mD-sec p{font-size:14px!important;color:#1F1F2E!important;margin:3px 0!important}
+.mD-tag{display:inline-block;background:#FBF1DC;color:#6B4A00;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px 4px 2px 0}
+.mD-list{background:#FBF1DC;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.mD-own{display:flex;gap:12px;align-items:flex-start}.mD-own>i{width:26px;height:26px;border-radius:50%;background:#F6E3BC;color:#6B4A00;display:grid;place-items:center;flex:none;font-size:14px}
+.mD-own b{display:block;font-size:16px;color:#1F1F2E}.mD-own span{font-size:14px;color:#6B5A3A}
+@media(max-width:800px){.mA-row,.mD-grid,.m-land{grid-template-columns:1fr}}
+</style></head>
+
+<body>
+  <!-- NAV -->
+  <header class="glass-nav">
+    <div class="content">
+      <a href="index.html" id="logo" class="logo" style="display:flex;align-items:center;gap:5px;">
+        <img src="asset/image/Home3.0/logo.svg" alt="Logo" style="height:35px;">Lina Wang
+      </a>
+
+      <!-- Mobile hamburger button -->
+      <button class="nav-toggle" id="navToggle" aria-controls="primary-nav" aria-expanded="false"
+        aria-label="Open menu">
+        <!-- hamburger -->
+        <svg class="icon icon-open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <!-- close -->
+        <svg class="icon icon-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <nav id="primary-nav">
+        <ul>
+          <li><a href="https://drive.google.com/file/d/1UIXtlPt1DmWpRB3Ble5yDgdkBt3MLWKm/view?usp=drive_link"
+              target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="play.html">AI Playground</a></li>
+          <li><a href="mailto:linaw815@uw.edu">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Off-canvas mobile menu overlay -->
+  <div id="mobileOverlay" class="overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <aside class="overlay-panel" tabindex="-1">
+      <button class="overlay-close" id="overlayClose" aria-label="Close menu" data-close-overlay>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+      <nav class="overlay-nav">
+        <a href="https://drive.google.com/file/d/1UIXtlPt1DmWpRB3Ble5yDgdkBt3MLWKm/view?usp=drive_link" target="_blank"
+          rel="noopener">Resume</a>
+        <a href="About.html">About</a>
+        <a href="play.html">AI Playground</a>
+        <a href="mailto:linaw815@uw.edu">Contact</a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="agnes-hero ms-hero">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-12">
+          <h1 class="agnes-hero__headline" data-aos="fade-up">
+            Improving discoverability and usability for a Teams feature used by 100M+ users
+          </h1>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="100">
+          <div class="agnes-hero__image">
+            <img src="asset/image/Microsoft/Microsoft hero.png" alt="Microsoft Teams feature improvement overview">
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="200">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__value">100M+</div>
+              <div class="stat-card__label-row">
+                <span class="stat-card__label">Teams users the feature serves</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">6/6</div>
+              <div class="stat-card__label-row">
+                <span class="stat-card__label">Completed the redesigned creation flow in testing</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">6–7 of 7</div>
+              <div class="stat-card__label-row">
+                <span class="stat-card__label">Confidence rating for managing it in testing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== META / NDA / SUMMARY ===== -->
+  <section class="agnes-intro ms-meta">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-12" data-aos="fade-up">
+          <div class="agnes-intro__rail">
+            <picture>
+              <source media="(max-width: 767px)" srcset="asset/image/Microsoft/Microsoft%20metro%20intro%20mobile.png">
+              <img src="asset/image/Microsoft/Microsoft%20metro%20intro.png" alt="Microsoft Teams Metro Introduction">
+            </picture>
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="100">
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-item__title">My Role</div>
+              <div class="meta-item__content">Product Design Intern</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item__title">Duration</div>
+              <div class="meta-item__content">June 2026 – Sep 2026</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item__title">Skills Applied</div>
+              <div class="meta-item__content">AI-infused product design<br>Hi-fidelity prototyping<br>Cross-functional
+                collaboration<br>Usability research</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="100">
+          <div class="ms-nda">
+            <h3 class="ms-nda__title"><i class="ph-bold ph-lock-simple"></i> This work is under NDA</h3>
+            <p class="ms-nda__sub">For more details, please <a href="mailto:linaw815@uw.edu">email me</a> or DM me on
+              <a href="https://www.linkedin.com/in/lina-jiayu-wang/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up">
+          <div class="challenge-section__title-wrap">
+            <h2 class="challenge-section__title">Summary</h2>
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="solution-headline ms-summary-headline">Improved a Teams feature and delivered a development-ready design, alongside
+            a 3-step AI-infused future roadmap for 100M+ active users.</h3>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="200">
+          <div class="ms-summary-layout">
+            <img class="ms-summary-layout__image" src="asset/image/Microsoft/Summary image.png" alt="Teams comment resolution summary">
+            <div class="ms-summary-layout__text">
+              <p>As the only design intern on the Teams design team, I worked closely with PM, research, and design
+                leaders to reimagine the experience of an organization feature in Teams.</p>
+              <p>I led early problem space exploration, design exploration, high-fidelity prototyping, and usability
+                testing, translating data into design opportunities and eventually design solutions, including a
+                readily shippable solution and a 3-step AI-infused future design roadmap.</p>
+              <p>I designed high-fidelity prototypes within Teams' enterprise design system, using AI tools to
+                speed up prototyping and refine details. I also built 4 prototype variants for a separate A/B study
+                led by a researcher (results confidential).</p>
+              <p>Beyond discoverability, I also improved usability within the existing flow: I added a bulk selection
+                capability so users could act on multiple items at once instead of one at a time, which had been
+                slowing people down.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up">
+          <div class="ms-highlights-grid">
+            <div class="ms-highlight-card">
+              <div class="ms-highlight-card__title">Delivered a mild-to-wild solution set</div>
+              <div class="ms-highlight-card__desc">Explored solutions from quick feature improvement to bold,
+                future-facing AI-infused concepts to shape the shippable design and future roadmap.</div>
+            </div>
+            <div class="ms-highlight-card">
+              <div class="ms-highlight-card__title">Designed an interactive high-fidelity prototype</div>
+              <div class="ms-highlight-card__desc">Utilizing Teams and the Fluent design system, I built an
+                interactive prototype and leveraged AI tools to accelerate the prototyping process.</div>
+            </div>
+            <div class="ms-highlight-card">
+              <div class="ms-highlight-card__title">Ran a usability study</div>
+              <div class="ms-highlight-card__desc">Recruited and moderated 6 participants, synthesized findings into
+                a report, and paired telemetry data with qualitative insights to inform design iterations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nt ms-nt">
+
+    <!-- ===== 01 THE PROBLEM ===== -->
+    <section class="nt-section">
+      <div class="container">
+        <div class="feature-section__header" data-aos="fade-up">
+          <div class="feature-section__subtitle"><span>01</span> The Problem</div>
+          <h2 class="feature-section__title">A useful feature most people never set up</h2>
+        </div>
+        <p class="nt-lead ms-lead" data-aos="fade-up">Teams already let people organize conversations their own way,
+          yet <b class="ms-key">most users never set it up</b>, while many <b class="ms-key">caught up with filters every
+          day</b> instead.</p>
+
+        <div class="ms-steps-head" data-aos="fade-up">
+          <span class="nt-label">How I dug in</span>
+          <h3>The real gaps weren't on the surface</h3>
+        </div>
+        <div class="ms-board" data-board>
+          <div class="ms-glass" aria-hidden="true"><div class="ms-glass__lens"></div><div class="ms-glass__handle"></div></div>
+          <div class="ms-clues">
+            <article class="ms-clue is-on" tabindex="0">
+              <div class="ms-clue__kind"><i class="ph-bold ph-chart-bar"></i>Telemetry</div>
+              <div class="ms-clue__art" aria-hidden="true"><div class="ms-bars"><span style="height:30%"></span><span style="height:45%"></span><span class="hi" style="height:100%"></span><span style="height:55%"></span><span style="height:20%"></span></div></div>
+              <h4>What people actually did</h4>
+              <p>Usage data showed how people really organized, beyond what they said.</p>
+              <p class="ms-clue__insight">Few set up the feature, while filters became a daily habit for catching up.</p>
+            </article>
+            <article class="ms-clue" tabindex="0">
+              <div class="ms-clue__kind"><i class="ph-bold ph-quotes"></i>User feedback</div>
+              <div class="ms-clue__art" aria-hidden="true"><div class="ms-bubbles"><div class="ms-bubble"><i></i><i></i></div><div class="ms-bubble"><i></i><i></i></div></div></div>
+              <h4>What people told us</h4>
+              <p>Feedback and research notes on how people keep up with busy conversations.</p>
+              <p class="ms-clue__insight">People felt buried in chats, channels and meetings. The few who organized their own groups loved it.</p>
+            </article>
+            <article class="ms-clue" tabindex="0">
+              <div class="ms-clue__kind"><i class="ph-bold ph-users-three"></i>Teammates</div>
+              <div class="ms-clue__art" aria-hidden="true"><div class="ms-people"><span style="background:#5E57FE">PM</span><span style="background:#3F3AAE">R</span><span style="background:#E5A500">D</span><span style="background:#3C8358">E</span></div></div>
+              <h4>People who live in Teams</h4>
+              <p>My coworkers use Teams all day, so I asked how they organize and catch up.</p>
+              <p class="ms-clue__insight">Some deleted every chat they didn't need, just to keep their list clean. People wanted control, not more clutter.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="ms-opp g1" data-aos="fade-up">
+          <div class="ms-opp__q">
+            <div class="nt-label">Opportunity</div>
+            <h3>How might we make organizing effortless enough that people actually do it?</h3>
+          </div>
+          <div class="ms-opp__goals">
+            <div class="nt-label">Design goals</div>
+            <div class="ms-goal2"><span class="ms-goal2__n"><i>1</i><svg class="ms-goal2__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><b>Easier <em>to start</em></b><p>Set it up in the moment, not as a chore</p></div></div>
+            <div class="ms-goal2"><span class="ms-goal2__n"><i>2</i><svg class="ms-goal2__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><b>Faster <em>to maintain</em></b><p>Update many conversations at once</p></div></div>
+            <div class="ms-goal2"><span class="ms-goal2__n"><i>3</i><svg class="ms-goal2__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Clearer <em>to catch up</em></b><p>See what needs attention first</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 WORKING WITH THE TEAM ===== -->
+    <section class="nt-section">
+      <div class="container">
+        <div class="feature-section__header" data-aos="fade-up">
+          <div class="feature-section__subtitle"><span>02</span> Working with the Team</div>
+          <h2 class="feature-section__title">The only design intern, working across functions</h2>
+        </div>
+        <p class="nt-body ms-lead" data-aos="fade-up">I worked closely with PM, research, and design leaders. The
+          people who held the most context were often the busiest, so I came to every conversation with specific
+          questions, and kept moving on my own between them.</p>
+        <div class="ms-collab">
+          <article class="nt-tile" tabindex="0" data-aos="fade-up">
+            <span class="ms-react" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#F2B90F" d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A2 2 0 0 0 12.9 3.5L8 10z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#E74856" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FFB900" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><rect x="9.5" y="17.5" width="5" height="3" rx="1" fill="#8A6A00"/></svg></span>
+            <div class="ms-who"><span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><h3>Product</h3></div>
+            <p>Aligned on the problem, scope, and what could ship now versus later.
+              <span class="ms-todo">[补一个具体例子]</span></p>
+          </article>
+          <article class="nt-tile" tabindex="0" data-aos="fade-up" data-aos-delay="50">
+            <span class="ms-react" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#F2B90F" d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A2 2 0 0 0 12.9 3.5L8 10z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#E74856" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FFB900" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><rect x="9.5" y="17.5" width="5" height="3" rx="1" fill="#8A6A00"/></svg></span>
+            <div class="ms-who"><span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><h3>Research</h3></div>
+            <p>Built 4 prototype variants for a researcher-led A/B study, and ran my own moderated testing to refine
+              the design.</p>
+          </article>
+          <article class="nt-tile" tabindex="0" data-aos="fade-up" data-aos-delay="100">
+            <span class="ms-react" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#F2B90F" d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A2 2 0 0 0 12.9 3.5L8 10z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#E74856" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FFB900" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><rect x="9.5" y="17.5" width="5" height="3" rx="1" fill="#8A6A00"/></svg></span>
+            <div class="ms-who"><span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A4.8 4.8 0 0 1 21.5 19"/></svg></span><h3>Design leaders</h3></div>
+            <p>Shared work early and often in critiques, so feedback shaped direction before details.
+              <span class="ms-todo">[补一个反馈改变了方向的例子]</span></p>
+          </article>
+          <article class="nt-tile" tabindex="0" data-aos="fade-up" data-aos-delay="150">
+            <span class="ms-react" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#F2B90F" d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A2 2 0 0 0 12.9 3.5L8 10z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#E74856" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FFB900" d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><rect x="9.5" y="17.5" width="5" height="3" rx="1" fill="#8A6A00"/></svg></span>
+            <div class="ms-who"><span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span><h3>Data</h3></div>
+            <p>Paired telemetry with qualitative insights to decide which problems were worth solving first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 EXPLORATION & DESIGN DECISIONS ===== -->
+    <section class="nt-section ex-sec">
+      <div class="container">
+        <div class="feature-section__header" data-aos="fade-up">
+          <div class="feature-section__subtitle"><span>03</span> Exploration &amp; Design Decisions</div>
+          <h2 class="feature-section__title">The decisions behind the design</h2>
+        </div>
+        <p class="nt-body ms-lead" data-aos="fade-up">Before any pixels were final, I spent most of the internship on bigger questions: what the problem really was, how much control to give people, and where AI actually helps. Research checked my thinking later; these calls came from exploring.</p>
+
+        <!-- PREVIEW ONLY: style switcher, remove before publishing -->
+        <div class="ex-switch" role="group" aria-label="Preview style">
+          <span>Style</span>
+          <button type="button" data-v="acc-rail">Rail</button>
+          <button type="button" data-v="acc-num acc-d2">Avatar</button>
+        </div>
+        <!-- /PREVIEW ONLY -->
+        <div class="ex-acc acc-num acc-d2" data-aos="fade-up">
+          <article class="ex-item open">
+            <button class="ex-head" type="button" aria-expanded="true" aria-controls="ex-b0">
+              <span class="ex-node">1</span>
+              <span class="ex-titles"><span class="ex-phase">Scope the problem</span><span class="ex-q">What does the whole journey look like?</span></span>
+              <svg class="ex-arr" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ex-body" id="ex-b0" role="region"><div class="ex-body__in"><p>I storyboarded the full journey early on: conversations pile up, people hunt for the right thread again and again, then pull related chats into one place and catch up on just what matters. It kept us designing for the real problem, not just one screen.</p></div></div>
+          </article>
+          <article class="ex-item">
+            <button class="ex-head" type="button" aria-expanded="false" aria-controls="ex-b1">
+              <span class="ex-node">2</span>
+              <span class="ex-titles"><span class="ex-phase">Decide how much control</span><span class="ex-q">How much should people be able to change at once?</span></span>
+              <svg class="ex-arr" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ex-body" id="ex-b1" role="region"><div class="ex-body__in"><div class="ex-chips"><span class="ex-chip">One item at a time</span><span class="ex-chip on">✓ Manage a group in one place</span><span class="ex-chip">Edit every layout at once</span></div><p class="ex-why"><b>Why:</b> one place to manage a group covered how people actually organize, while direct actions stayed for quick single edits. Editing everything at once added complexity most people wouldn’t need.</p></div></div>
+          </article>
+          <article class="ex-item">
+            <button class="ex-head" type="button" aria-expanded="false" aria-controls="ex-b2">
+              <span class="ex-node">3</span>
+              <span class="ex-titles"><span class="ex-phase">Find AI’s role</span><span class="ex-q">Where should AI come in, if at all?</span></span>
+              <svg class="ex-arr" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ex-body" id="ex-b2" role="region"><div class="ex-body__in"><div class="ex-chips"><span class="ex-chip">AI organizes for you</span><span class="ex-chip on">✓ AI suggests, you decide</span><span class="ex-chip">No AI</span></div><p class="ex-why"><b>Why:</b> I weighed how good the model was, what it would cost to run, and whether people would trust it. Suggestions during creation were useful even when the model wasn’t perfect, and cheap enough to ship now; bolder ideas went into the AI roadmap.</p></div></div>
+          </article>
+          <article class="ex-item">
+            <button class="ex-head" type="button" aria-expanded="false" aria-controls="ex-b3">
+              <span class="ex-node">4</span>
+              <span class="ex-titles"><span class="ex-phase">Land &amp; refine</span><span class="ex-q">One solution now, a roadmap for later</span></span>
+              <svg class="ex-arr" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ex-body" id="ex-b3" role="region"><div class="ex-body__in"><div class="ex-chips"><span class="ex-chip">Mild · fix the existing flow</span><span class="ex-chip on">✓ Medium · rethink how creation works</span><span class="ex-chip">Wild · let AI do the organizing</span></div><p class="ex-why">I mapped every idea from mild to wild. Bulk selection from the mild end shipped in the dev-ready design, the medium idea became the core of the redesign, and the wild ideas became a 3-step AI roadmap. From there, most of my time went into the interaction details: entry points, selection states, and how direct actions and group management work together.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 DESIGN + CODE ===== -->
+    <section class="nt-section sw-sec c2">
+      <div class="container">
+        <div class="feature-section__header" data-aos="fade-up">
+          <div class="feature-section__subtitle"><span>04</span> Design + Prototype</div>
+          <h2 class="feature-section__title">Designing and prototyping, side by side</h2>
+        </div>
+        <p class="nt-body ms-lead" data-aos="fade-up">I didn't wait for a design to be "done" before prototyping it. As I
+          designed in Figma, I built the same interactions in code with AI tools, so every idea could be clicked,
+          tested, and refined while it was still taking shape.</p>
+
+        <div class="ms-dc ms-sw" data-aos="fade-up">
+          <div class="sw-stage">
+            <div class="sw-view" tabindex="0" role="group" aria-roledescription="window switcher" aria-label="Animation: in a design tool, a cursor drags a new element into a frame; at the same time, an AI chat in the code editor is asked to add it, the matching line of code types itself in, then the editor switches to a Preview tab where a participant completes a task with the new group, and finally the design in Figma is updated based on what testing showed. Use the arrows, drag, or scroll sideways to switch windows.">
+              <div class="sw-card" data-i="0">
+                <div class="sw-app"><span class="sw-ico" style="background:#2C2C2C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span>Figma</div>
+                <div class="ms-win ms-fig">
+              <div class="ms-win__bar"><i></i><i></i><i></i><span>Figma — Sidebar exploration</span></div>
+              <div class="ms-fig__tools"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+              <div class="ms-fig__body">
+                <div class="ms-fig__layers"><u class="on"></u><u style="width:80%"></u><u style="width:70%"></u><u style="width:85%"></u><u style="width:60%"></u></div>
+                <div class="ms-canvas">
+                  <div class="ms-frame">
+                    <div class="ms-frame__head"><u></u></div>
+                    <div class="ms-row"><i></i><u></u></div>
+                    <div class="ms-row"><i></i><u></u></div>
+                    <div class="ms-drop"></div>
+                  </div>
+                  <div class="ms-frame ms-frame2"><div class="ms-frame__head"><u></u></div><div class="ms-row"><i></i><u></u></div><div class="ms-row"><i></i><u></u></div><div class="ms-f2g"><i></i><u></u><b class="ms-f2chev"></b></div><div class="ms-f2sub"><span class="c"><i></i><u></u></span><span class="c"><i></i><u></u></span><span class="c"><i></i><u></u></span></div></div>
+                  <div class="ms-pin"><span>L</span><p>Show what's inside?</p></div>
+                  <div class="ms-iter-sub"><u></u><u></u><u></u></div>
+                  <div class="ms-drag"><div class="ms-drag__el"><i></i><u></u><b class="ms-chev"></b></div><svg class="ms-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-7 1.5L8.5 20z" fill="#111318" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+                </div>
+              </div>
+            </div>
+              </div>
+              <div class="sw-card" data-i="1">
+                <div class="sw-app"><span class="sw-ico" style="background:#1E1F2B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>VS Code</div>
+                <div class="ms-win ms-code">
+              <div class="ms-win__bar"><i></i><i></i><i></i><span>VS Code — prototype</span></div>
+              <div class="ms-code__tabs"><div class="ms-code__tab ms-tab-code">Sidebar.tsx</div><div class="ms-code__tab ms-tab-prev">Preview</div><div class="ms-code__ai">AI-assisted</div></div>
+              <div class="ms-stage">
+              <div class="ms-code__split">
+              <div class="ms-code__body">
+                <div class="ms-ln"><em>1</em><span class="k">export function</span> <span class="t">Sidebar</span><span class="pn">() {</span></div>
+                <div class="ms-ln"><em>2</em>  <span class="k">return</span> <span class="pn">(</span></div>
+                <div class="ms-ln"><em>3</em>    <span class="pn">&lt;</span><span class="t">List</span><span class="pn">&gt;</span></div>
+                <div class="ms-ln"><em>4</em>      <span class="pn">&lt;</span><span class="t">Chat</span> <span class="a">name</span><span class="pn">=</span><span class="st">"Design crit"</span> <span class="pn">/&gt;</span></div>
+                <div class="ms-ln"><em>5</em>      <span class="pn">&lt;</span><span class="t">Chat</span> <span class="a">name</span><span class="pn">=</span><span class="st">"Weekly sync"</span> <span class="pn">/&gt;</span></div>
+                <div class="ms-ln ms-ln--new"><em>6</em>      <span class="ms-type"><span class="pn">&lt;</span><span class="t">Group</span> <span class="a">name</span><span class="pn">=</span><span class="st">"Launch"</span> <span class="a">items</span><span class="pn">=</span><span class="pn">{</span>3<span class="pn">}</span> <span class="pn">/&gt;</span></span><span class="ms-caret"></span></div>
+                <div class="ms-ln"><em>7</em>    <span class="pn">&lt;/</span><span class="t">List</span><span class="pn">&gt;</span></div>
+                <div class="ms-ln"><em>8</em>  <span class="pn">);</span></div>
+                <div class="ms-ln"><em>9</em><span class="pn">}</span></div>
+              </div>
+                <aside class="ms-chat">
+                  <div class="ms-chat__head"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C9C5FF" d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg>Chat</div>
+                  <div class="ms-chat__log">
+                    <div class="ms-chat__msg ms-chat__msg--me">Build my selected frame with Fluent <code>List</code> + <code>Group</code>, name it “Launch”</div>
+                    <div class="ms-chat__slot">
+                      <div class="ms-chat__dots"><i></i><i></i><i></i></div>
+                      <div class="ms-chat__msg ms-chat__msg--ai">Added a <code>Group</code> row to <code>List</code>. Want it collapsible too?</div>
+                    </div>
+                  </div>
+                  <div class="ms-chat__input">Ask about your prototype…</div>
+                </aside>
+              </div>
+                <div class="ms-preview">
+                  <div class="t-app">
+                    <div class="t-side">
+                      <div class="t-h"><u></u></div>
+                      <div class="t-r"><i></i><u></u></div>
+                      <div class="t-r"><i></i><u></u></div>
+                      <div class="t-r t-g"><i></i><u></u><em>3</em></div>
+                      <div class="t-sub"><u></u><u></u><u></u></div>
+                      <svg class="t-pcur" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.5L8.5 20z" fill="#13A10E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="t-main"><u></u><u style="width:70%"></u><u style="width:55%"></u></div>
+                  </div>
+                  <div class="t-task"><b>Task 2</b>Open the group you just created</div>
+                  <div class="t-rec"><i></i>REC 02:14</div>
+                  <div class="t-done">✓ Task completed</div>
+                </div>
+              </div>
+            </div>
+              </div>
+            </div>
+            <div class="sw-nav">
+              <button class="sw-btn" data-dir="-1" aria-label="Previous window"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <span class="sw-dot" data-i="0"></span><span class="sw-dot" data-i="1"></span>
+              <button class="sw-btn" data-dir="1" aria-label="Next window"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="sw-cursor" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.5L8.5 20z" fill="#111318" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Lina</b></div>
+          <div class="sw-ripple" aria-hidden="true"></div>
+          <div class="sw-key" aria-hidden="true">Enter ↵</div>
+          <p class="sw-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>Illustrative demo of my workflow. The UI, code and content shown are simplified placeholders, not the real product.</p>
+          <aside class="sw-steps" aria-label="My process: Design, Build, Test, Iterate">
+            <div class="sw-steps__head">My process</div>
+            <ol>
+              <li class="sw-step" data-step="0"><span class="sw-num"><i>1</i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Design</b><p class="sw-thought">“What’s the lightest way to group these chats?”</p></div></li>
+              <li class="sw-step" data-step="1"><span class="sw-num"><i>2</i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Build</b><p class="sw-thought">“Use our Fluent components, so it behaves like the real thing.”</p></div></li>
+              <li class="sw-step" data-step="2"><span class="sw-num"><i>3</i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Test</b><p class="sw-thought">“Can people find and open the group without help?”</p></div></li>
+              <li class="sw-step" data-step="3"><span class="sw-num"><i>4</i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Iterate</b><p class="sw-thought">“What if it showed what’s inside, or tried another pattern?”</p></div></li>
+            </ol>
+          </aside>
+        </div>
+        <div class="ms-wins">
+          <article class="nt-tile" data-aos="fade-up">
+            <span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9l11 4-5 2-2 5z"/><path d="M4 4l2 2M9 3v2.5M3 9h2.5"/></svg></span>
+            <h3>Usability testing, made easy</h3>
+            <p>Participants clicked through a real, working flow instead of static screens, so their reactions were closer to how they'd actually use it.</p>
+          </article>
+          <article class="nt-tile" data-aos="fade-up" data-aos-delay="50">
+            <span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+            <h3>Versions on demand</h3>
+            <p>I could spin up variations quickly to show the team, including the 4 variants built for the A/B study.</p>
+          </article>
+          <article class="nt-tile" data-aos="fade-up" data-aos-delay="100">
+            <span class="ms-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+            <h3>My own test lab</h3>
+            <p>While designing, I could try an interaction right away and catch what felt off before anyone else saw it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nt-section vv mA"><div class="container"><div class="feature-section__header"><div class="feature-section__subtitle"><span>05</span> Validating with Research</div><h2 class="feature-section__title">I ran the study end to end</h2></div><p class="vtag">Option A · What I did, in four steps</p><p class="nt-body ms-lead">To check the design held up with real people, I planned and ran a moderated usability study myself, from writing the study guide to synthesizing what I saw.</p><div class="mA-row"><article class="mA-step"><div class="mA-ic"><i class="ph-bold ph-notebook"></i></div><span class="mA-n">01</span><h3>Wrote the study guide</h3><p>Research goals, a session script, and think-aloud prompts</p></article><article class="mA-step"><div class="mA-ic"><i class="ph-bold ph-flow-arrow"></i></div><span class="mA-n">02</span><h3>Designed the study</h3><p>Picked core tasks and what to measure: completion, confidence and hesitation</p></article><article class="mA-step"><div class="mA-ic"><i class="ph-bold ph-video-camera"></i></div><span class="mA-n">03</span><h3>Ran all 6 sessions</h3><p>Moderated 1:1 with designers and PMs, from first-time users to a power user</p></article><article class="mA-step"><div class="mA-ic"><i class="ph-bold ph-squares-four"></i></div><span class="mA-n">04</span><h3>Synthesized & iterated</h3><p>Tagged notes into themes, made design changes, and checked back with participants</p></article></div><div class="m-land"><div class="m-land__t"><div class="nt-label">How it landed</div><h3>People liked it, and got it right away</h3><p>Participants responded well to the new flow. I iterated on the rough edges they surfaced and went back to them with follow-up questions, because I keep users in the loop as a design evolves.</p></div><div class="mB-stat"><b>6/6</b><span>completed creation</span></div><div class="mB-stat"><b>6–7/7</b><span>confidence managing changes</span></div></div></div></section><section class="nt-section vv mB"><div class="container"><div class="feature-section__header"><div class="feature-section__subtitle"><span>05</span> Validating with Research</div><h2 class="feature-section__title">I ran the study end to end</h2></div><p class="vtag">Option B · Study guide visual + what I owned</p><p class="nt-body ms-lead">To check the design held up with real people, I planned and ran a moderated usability study myself, from writing the study guide to synthesizing what I saw.</p><div class="mD-grid"><div class="mD-doc"><div class="mD-bar"><i></i><i></i><i></i><span>Study guide.docx</span></div><div class="mD-body">
+<div class="mD-h">Usability study · Creation flow</div>
+<div class="mD-sec"><b>Goals</b><u style="width:88%"></u><u style="width:64%"></u></div>
+<div class="mD-sec"><b>Participants</b><span class="mD-tag">6 designers &amp; PMs</span><span class="mD-tag">first-time → power user</span></div>
+<div class="mD-sec"><b>Tasks</b><p>1 · Create a group and fill it</p><p>2 · Add from suggestions</p><p>3 · Make several changes at once</p></div>
+<div class="mD-sec"><b>Measures</b><span class="mD-tag">completion</span><span class="mD-tag">confidence 1–7</span><span class="mD-tag">hesitation</span></div>
+</div></div><div class="mD-list"><div class="nt-label">What I owned</div><div class="mD-own"><i class="ph-bold ph-check"></i><div><b>Wrote the study guide</b><span>Goals, script and think-aloud prompts</span></div></div><div class="mD-own"><i class="ph-bold ph-check"></i><div><b>Designed the study</b><span>Tasks and what to measure</span></div></div><div class="mD-own"><i class="ph-bold ph-check"></i><div><b>Ran all six sessions</b><span>Moderated 1:1, think-aloud</span></div></div><div class="mD-own"><i class="ph-bold ph-check"></i><div><b>Synthesized and iterated</b><span>Turned themes into changes, then followed up with participants</span></div></div></div></div><div class="m-land"><div class="m-land__t"><div class="nt-label">How it landed</div><h3>People liked it, and got it right away</h3><p>Participants responded well to the new flow. I iterated on the rough edges they surfaced and went back to them with follow-up questions, because I keep users in the loop as a design evolves.</p></div><div class="mB-stat"><b>6/6</b><span>completed creation</span></div><div class="mB-stat"><b>6–7/7</b><span>confidence managing changes</span></div></div></div></section>
+
+  </div>
+
+  <!-- ===== IMPACT ===== -->
+  <section class="business-goals ms-impact">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-12" data-aos="fade-up">
+          <div class="challenge-section__title-wrap">
+            <h2 class="challenge-section__title">Impact</h2>
+          </div>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="solution-headline" style="margin-bottom:0;">A validated, ship-ready creation flow, and a clear
+            AI roadmap</h3>
+          <p class="ms-impact-lead">In testing, the redesigned experience...</p>
+        </div>
+
+        <div class="span-12" data-aos="fade-up" data-aos-delay="200">
+          <div class="ms-impact-cards">
+            <div class="ms-impact-card">
+              <div class="ms-impact-card__value">6/6</div>
+              <div class="ms-impact-card__label">completed the creation flow</div>
+            </div>
+            <div class="ms-impact-card">
+              <div class="ms-impact-card__value">6–7 of 7</div>
+              <div class="ms-impact-card__label">confidence rating for managing it</div>
+            </div>
+            <div class="ms-impact-card">
+              <div class="ms-impact-card__value">1 flow</div>
+              <div class="ms-impact-card__label">to create and organize, instead of moving conversations one by one</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ask-progress" data-aos="fade-up">
+        <img src="asset/image/Microsoft/rail stop divider Teams.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 NEXT STEPS ===== -->
+  <div class="nt ms-nt">
+    <section class="nt-section">
+      <div class="container">
+        <div class="feature-section__header" data-aos="fade-up">
+          <div class="feature-section__subtitle"><span>06</span> Next Steps</div>
+          <h2 class="feature-section__title">What I'd test next</h2>
+        </div>
+        <div class="nt-rules">
+          <article class="nt-tile t-rule" data-aos="fade-up">
+            <div class="t-rule__top"><span class="t-rule__icon"><i class="ph-bold ph-signpost"></i></span><span class="nt-label">01</span></div>
+            <h3>Make the starting point obvious</h3>
+            <p>Not everyone found where creation begins on the first try. Next: test a clearer label, and how
+              quickly existing users adjust to the new location.</p>
+          </article>
+          <article class="nt-tile t-rule" data-aos="fade-up" data-aos-delay="50">
+            <div class="t-rule__top"><span class="t-rule__icon"><i class="ph-bold ph-check-square"></i></span><span class="nt-label">02</span></div>
+            <h3>Keep selections visible</h3>
+            <p>Show what's already been added, even while people keep searching for more.</p>
+          </article>
+          <article class="nt-tile t-rule" data-aos="fade-up" data-aos-delay="100">
+            <div class="t-rule__top"><span class="t-rule__icon"><i class="ph-bold ph-sparkle"></i></span><span class="nt-label">03</span></div>
+            <h3>Make AI output personally actionable</h3>
+            <p>Help people see what needs their attention, and why.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== REFLECTION ===== -->
+  <section class="ms-reflection-section">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-12" data-aos="fade-right">
+          <div class="ms-reflection-title">
+            Reflection
+            <img src="asset/image/Home3.0/bigarrow.svg" alt="" style="transform: scaleX(-1);">
+          </div>
+        </div>
+
+        <div class="span-12">
+          <div class="ms-reflection-grid">
+            <div class="ms-reflection-card ms-reflection-card--pink" data-aos="fade-down-right">
+              <h3 class="ms-reflection-card__title">1. Pain points take digging</h3>
+              <p class="ms-reflection-card__text">The real gaps weren't obvious from the surface. I had to dig into
+                telemetry and user insights to spot the discrepancies worth designing for, and since the people who
+                held that context were often busy, I had to be strategic about when to ask for it and proactive
+                about unblocking myself when I couldn't get an answer right away.</p>
+            </div>
+            <div class="ms-reflection-card ms-reflection-card--green" data-aos="fade-down-left">
+              <h3 class="ms-reflection-card__title">2. Explore a lot!</h3>
+              <p class="ms-reflection-card__text">I learned to generate a wide range of options before narrowing in,
+                asking for feedback early and often. Exploring different tools to visualize the interaction process
+                helped me communicate ideas faster and get sharper feedback sooner.</p>
+            </div>
+            <div class="ms-reflection-card ms-reflection-card--blue" data-aos="fade-up-right">
+              <h3 class="ms-reflection-card__title">3. AI changes the pace, not the judgment</h3>
+              <p class="ms-reflection-card__text">AI tools sped up prototyping and detail work, but the harder calls,
+                like what to test and why, still came down to design judgment and research.</p>
+            </div>
+            <div class="ms-reflection-card ms-reflection-card--yellow" data-aos="fade-up-left">
+              <h3 class="ms-reflection-card__title">4. Immediate and long-term aren't in conflict</h3>
+              <p class="ms-reflection-card__text">Delivering a dev-ready solution alongside a 3-step roadmap meant I
+                had to think in two timelines at once, without letting either one slow the other down.</p>
+            </div>
+            <div class="ms-reflection-card ms-reflection-card--pink ms-reflection-card--wide" data-aos="fade-up">
+              <h3 class="ms-reflection-card__title">5. Finishing a task isn't the same as trusting it</h3>
+              <p class="ms-reflection-card__text">People could complete every flow, but AI features only work when
+                people can check them: where a suggestion came from, and whether an action is theirs. I now design
+                for verification, not just completion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THANK YOU ===== -->
+  <section class="ms-thankyou-section">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-12" data-aos="fade-right">
+          <p class="ms-thankyou-kicker">Thank you!</p>
+        </div>
+
+        <div class="span-12 md-span-8" data-aos="fade-right" data-aos-delay="50">
+          <h3 class="ms-thankyou-headline">Grateful to the Teams design team for a fruitful summer and the space to
+            grow as a designer.</h3>
+        </div>
+
+        <div class="span-12" data-aos="fade-left" data-aos-delay="100">
+          <div class="ms-thankyou-layout">
+            <img src="asset/image/Microsoft/Microsoft reflection image.png" alt="Lina at Microsoft with the Microsoft logo blocks">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEXT PROJECT ===== -->
+  <a class="np np--link np--ms" id="np" href="Agnes.html" style="--base-img: url('../image/Agnes/Agnes hero.png');">
+
+    <div class="np__base" aria-hidden="true"></div>
+    <div class="np__cover" aria-hidden="true"></div>
+
+    <div class="np__content">
+      <h2 class="np__title" data-text="Next Project">Next Project</h2>
+      <p class="np__sub" data-text="See my Agnes AI design work">See my Agnes AI design work</p>
+    </div>
+  </a>
+
+  <!-- ===== FOOTER ===== -->
+  <section class="footer-wrap">
+    <section class="footer-top section no-divider" id="contact">
+      <div class="container">
+        <div class="grid-12" style="row-gap:24px; align-items:start;">
+          <div class="span-12 md-span-5" style="justify-self:start; text-align:left;" data-aos="fade-right">
+            <div class="footer-kicker">Last Stop</div>
+            <div class="bleed-left" style="margin:8px 0 16px;">
+              <img src="asset/image/Home3.0/footer metro.svg">
+            </div>
+            <h2 class="footer-heading">Let's connect!</h2>
+          </div>
+          <div class="span-12 md-span-2 md-col-start-11" style="justify-self:end;" data-aos="fade-left">
+            <ul class="footer-links">
+              <li>
+                <img src="asset/image/Home3.0/smallarrowup.svg">
+                <a class="footer-link-btn"
+                  href="https://drive.google.com/file/d/1UIXtlPt1DmWpRB3Ble5yDgdkBt3MLWKm/view?usp=drive_link"
+                  target="_blank" rel="noopener">Resume</a>
+              </li>
+              <li>
+                <img src="asset/image/Home3.0/smallarrowup.svg">
+                <a class="footer-link-btn" href="About.html">About Me</a>
+              </li>
+              <li>
+                <img src="asset/image/Home3.0/smallarrowupright.svg">
+                <a class="footer-link-btn" href="https://www.linkedin.com/in/lina-jiayu-wang/" target="_blank"
+                  rel="noopener">LinkedIn</a>
+              </li>
+              <li>
+                <img src="asset/image/Home3.0/smallarrowupright.svg">
+                <a class="footer-link-btn" href="mailto:linaw815@uw.edu">Email</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="footer-bottom">
+      <div class="container">
+        <div class="span-12" style="opacity:.8;">
+          <div class="FooterCopyright">
+            <p>&copy; 2026 Lina Wang</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</body>
+
+
+
+  <script>
+    // Magnifier glides between evidence cards; hovering or focusing a card moves it there.
+    document.querySelectorAll('[data-board]').forEach(function (board) {
+      var glass = board.querySelector('.ms-glass');
+      var clues = Array.prototype.slice.call(board.querySelectorAll('.ms-clue'));
+      var i = 0, timer = null, held = false;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function place(n) {
+        i = n;
+        clues.forEach(function (c, k) { c.classList.toggle('is-on', k === n); });
+        var b = board.getBoundingClientRect(), r = clues[n].querySelector('.ms-clue__art').getBoundingClientRect();
+        var g = glass.offsetWidth;
+        glass.style.transform = 'translate(' + (r.left - b.left + r.width / 2 - g * 0.4) + 'px,' + (r.top - b.top + r.height / 2 - g * 0.4) + 'px)';
+      }
+      function start() { if (reduce || timer) return; timer = setInterval(function () { if (!held) place((i + 1) % clues.length); }, 2800); }
+      clues.forEach(function (c, k) {
+        c.addEventListener('mouseenter', function () { held = true; place(k); });
+        c.addEventListener('focus', function () { held = true; place(k); });
+        c.addEventListener('mouseleave', function () { held = false; });
+        c.addEventListener('blur', function () { held = false; });
+      });
+      window.addEventListener('resize', function () { place(i); });
+      place(0);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) start(); }, { threshold: 0.3 }).observe(board);
+      } else { start(); }
+    });
+  </script>
+
+  <script>
+    // App switcher: follows the animation's step, and can be browsed by scroll, drag, click, arrows or keys.
+    document.querySelectorAll('.ms-sw').forEach(function (root) {
+      var view = root.querySelector('.sw-view');
+      var cards = Array.prototype.slice.call(root.querySelectorAll('.sw-card'));
+      var dots = Array.prototype.slice.call(root.querySelectorAll('.sw-dot'));
+      var clockEl = root.querySelector('.ms-drag');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var active = 0, holdUntil = 0, LOOP = 24000;
+      function layout() {
+        var narrow = window.matchMedia('(max-width: 999px)').matches;
+        cards.forEach(function (c, i) {
+          var d = i - active;
+          if (narrow) { c.style.transform = ''; c.style.zIndex = ''; return; }
+          var x = d === 0 ? 0 : (d > 0 ? 30 + (d - 1) * 12 : -30 + (d + 1) * 12);
+          var sc = d === 0 ? 1 : .84;
+          var ry = d === 0 ? -8 : -16;
+          c.style.transform = 'translateX(' + x + '%) translateZ(' + (d === 0 ? 0 : -160) + 'px) rotateY(' + ry + 'deg) scale(' + sc + ')';
+          c.style.zIndex = String(10 - Math.abs(d) + (d === 0 ? 5 : 0));
+          c.style.opacity = d === 0 ? '1' : '.88';
+          c.style.filter = d === 0 ? 'none' : 'saturate(.9) brightness(.96)';
+          c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+        });
+        dots.forEach(function (dt, i) { dt.classList.toggle('on', i === active); });
+      }
+      function go(i, manual) {
+        active = Math.max(0, Math.min(cards.length - 1, i));
+        if (manual) holdUntil = performance.now() + 6000;
+        layout();
+      }
+      function stepTarget() {
+        var a = clockEl && clockEl.getAnimations ? clockEl.getAnimations()[0] : null;
+        if (!a || a.currentTime == null) return 0;
+        var t = (a.currentTime % LOOP) / 1000;
+        return (t >= 5.5 && t < 18.5) ? 1 : 0;
+      }
+
+      // ---- Lina's cursor: one continuous path through the workflow ----
+      var cur = root.querySelector('.sw-cursor'), rip = root.querySelector('.sw-ripple'), key = root.querySelector('.sw-key');
+      function pt(sel, fx, fy, scope) {
+        var el = (scope || root).querySelector(sel); if (!el) return null;
+        var r = el.getBoundingClientRect(), R = root.getBoundingClientRect();
+        return { x: r.left - R.left + r.width * fx, y: r.top - R.top + r.height * fy };
+      }
+      var figC = function () { return cards[0]; }, codeC = function () { return cards[1]; };
+      var P = {
+        dragStart: function () { var p = pt('.ms-drag__el', .5, .5, figC()); return p && { x: p.x + 70, y: p.y + 50 }; },
+        drag: function () { return pt('.ms-drag__el', .55, .55, figC()); },
+        compose: function () { return pt('.sw-field', .35, .6); },
+        send: function () { return pt('.sw-send', .5, .5); },
+        codeCard: function () { var r = codeC().getBoundingClientRect(), R = root.getBoundingClientRect(); return { x: r.right - R.left - 46, y: r.top - R.top + r.height * .45 }; },
+        chatInput: function () { return pt('.ms-chat__input', .4, .5, codeC()); },
+        prevTab: function () { return pt('.ms-tab-prev', .5, .55, codeC()); },
+        aside: function () { return pt('.ms-code', .12, .9, codeC()); },
+        figCard: function () { var r = figC().getBoundingClientRect(), R = root.getBoundingClientRect(); return { x: r.left - R.left + 46, y: r.top - R.top + r.height * .45 }; },
+        group: function () { return pt('.ms-drag__el', .6, .5, figC()); },
+        f2Label: function () { var p = pt('.ms-frame2', .12, 0, figC()); return p && { x: p.x, y: p.y - 9 }; },
+        f2Group: function () { return pt('.ms-f2g', .55, .5, figC()); },
+        c1: function () { return pt('.ms-f2sub .c:nth-child(1)', .5, .5, figC()); },
+        c2: function () { return pt('.ms-f2sub .c:nth-child(2)', .5, .5, figC()); },
+        c3: function () { return pt('.ms-f2sub .c:nth-child(3)', .5, .5, figC()); },
+        f2Pin: function () { return pt('.ms-pin span', .5, .6, figC()); },
+        frameLabel: function () { var p = pt('.ms-frame:not(.ms-frame2)', .12, 0, figC()); return p && { x: p.x, y: p.y - 9 }; }
+      };
+      // [time (s), point, click?]
+      var path = [
+        [0.0, 'dragStart'], [0.8, 'drag'], [2.6, 'drag'], [3.3, 'drag'],
+        [3.9, 'frameLabel', 1], [4.6, 'frameLabel'],
+        [5.4, 'codeCard', 1], [5.9, 'codeCard'],
+        [6.4, 'chatInput', 1], [8.9, 'chatInput'], [12.4, 'chatInput'],
+        [13.2, 'prevTab', 1], [13.9, 'prevTab'], [14.4, 'aside'], [17.6, 'aside'],
+        [18.4, 'figCard', 1], [18.8, 'figCard'], [19.2, 'frameLabel', 1], [19.9, 'f2Label', 1], [20.15, 'f2Label'],
+        [20.6, 'f2Group', 1], [21.0, 'c1', 1], [21.5, 'c2', 1], [22.0, 'c3', 1], [22.6, 'f2Pin', 1], [23.3, 'f2Pin']
+      ];
+      var lastClick = -1;
+      function ease(u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; }
+      function moveCursor(t) {
+        if (!cur) return;
+        var i = 0; while (i < path.length - 1 && path[i + 1][0] <= t) i++;
+        var a = path[i], b = path[Math.min(i + 1, path.length - 1)];
+        var pa = P[a[1]](), pb = P[b[1]]();
+        if (!pa || !pb) return;
+        var u = b[0] > a[0] ? Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))) : 1;
+        if (t >= path[path.length - 1][0]) u = 0;
+        var e = ease(u), x = pa.x + (pb.x - pa.x) * e, y = pa.y + (pb.y - pa.y) * e;
+        cur.style.transform = 'translate(' + (x - 4) + 'px,' + (y - 2) + 'px)';
+        cur.style.opacity = t > 23.5 ? '0' : '1';
+        if (key) { var kOn = t >= 8.8 && t < 9.4; key.classList.toggle('on', kOn); if (kOn) { var kp = P.chatInput(); if (kp) key.style.transform = 'translate(' + (kp.x + 18) + 'px,' + (kp.y - 34) + 'px)' + (t < 8.95 ? ' scale(.92)' : ''); } }
+        var clickIdx = -1;
+        path.forEach(function (w, k) { if (w[2] && t >= w[0] && t < w[0] + .18) clickIdx = k; });
+        cur.classList.toggle('click', clickIdx >= 0);
+        if (clickIdx >= 0 && clickIdx !== lastClick) {
+          lastClick = clickIdx; rip.style.left = x + 'px'; rip.style.top = y + 'px';
+          rip.classList.remove('go'); void rip.offsetWidth; rip.classList.add('go');
+        }
+        if (t < .1) lastClick = -1;
+      }
+
+      // ---- typed text: VS Code chat input and the comment box ----
+      var chatIn = root.querySelector('.ms-chat__input');
+      var TYPE = [
+        { el: chatIn, ph: 'Ask about your prototype…', text: 'Build my selected frame with Fluent List + Group, name it “Launch”', a: 6.6, b: 8.6, clear: 8.9 }
+      ];
+      function typeAt(t) {
+        TYPE.forEach(function (k) {
+          if (!k.el) return;
+          var txt = '';
+          if (t >= k.a && t < k.clear) txt = k.text.slice(0, Math.round(k.text.length * Math.min(1, (t - k.a) / (k.b - k.a))));
+          var show = txt || k.ph;
+          if (k.el.textContent !== show) k.el.textContent = show;
+          k.el.classList.toggle('is-ph', !txt); k.el.classList.toggle('has-text', !!txt);
+        });
+      }
+
+      var stepRows = Array.prototype.slice.call(root.querySelectorAll('.sw-step'));
+      function stepsAt(t) {
+        var cur = t < 5.4 ? 0 : t < 13.1 ? 1 : t < 18.4 ? 2 : 3;
+        stepRows.forEach(function (r, i) { r.classList.toggle('is-on', i === cur); r.classList.toggle('is-done', i < cur); });
+      }
+      function tick() {
+        if (!reduce && performance.now() > holdUntil) { var tg = stepTarget(); if (tg !== active) go(tg, false); }
+        var an = clockEl && clockEl.getAnimations ? clockEl.getAnimations()[0] : null;
+        if (!reduce && an && an.currentTime != null && window.matchMedia('(min-width: 1000px)').matches) { var tt = (an.currentTime % LOOP) / 1000; moveCursor(tt); typeAt(tt); stepsAt(tt); }
+        requestAnimationFrame(tick);
+      }
+      root.querySelectorAll('.sw-btn').forEach(function (b) { b.addEventListener('click', function () { go(active + Number(b.dataset.dir), true); }); });
+      cards.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== active) go(i, true); }); });
+      view.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(active + 1, true); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(active - 1, true); e.preventDefault(); } });
+      var wheelAcc = 0, wheelT = 0;
+      view.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault(); wheelAcc += e.deltaX;
+        clearTimeout(wheelT); wheelT = setTimeout(function () { wheelAcc = 0; }, 160);
+        if (Math.abs(wheelAcc) > 40) { go(active + (wheelAcc > 0 ? 1 : -1), true); wheelAcc = 0; }
+      }, { passive: false });
+      var startX = null;
+      view.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+      window.addEventListener('pointerup', function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX; startX = null;
+        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1), true);
+      });
+      window.addEventListener('resize', layout);
+      layout(); requestAnimationFrame(tick);
+    });
+  </script>
+
+  <script>
+    // Exploration tabs (used only when the section has .exl-tabs)
+    document.querySelectorAll('.ex-sec').forEach(function (sec) {
+      var list = sec.querySelector('.ex-tabs'); if (!list) return;
+      var cards = Array.prototype.slice.call(sec.querySelectorAll('.ex-card'));
+      cards.forEach(function (c, i) {
+        var b = document.createElement('button');
+        b.className = 'ex-tab'; b.type = 'button'; b.setAttribute('role', 'tab');
+        b.innerHTML = '<b>' + (i + 1) + '</b>' + c.querySelector('.ex-phase').innerHTML;
+        b.addEventListener('click', function () { show(i); });
+        list.appendChild(b);
+      });
+      var tabs = Array.prototype.slice.call(list.children);
+      function show(i) {
+        tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        cards.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+      }
+      show(0);
+    });
+  </script>
+
+  <script>
+    // Expandable exploration timeline
+    document.querySelectorAll('.ex-acc .ex-head').forEach(function (h) {
+      h.addEventListener('click', function () {
+        var it = h.closest('.ex-item'), open = !it.classList.contains('open');
+        it.classList.toggle('open', open); h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  </script>
+
+  <script>
+    // PREVIEW ONLY: switch the exploration style
+    (function () {
+      var sw = document.querySelector('.ex-switch'), acc = document.querySelector('.ex-acc');
+      if (!sw || !acc) return;
+      var btns = Array.prototype.slice.call(sw.querySelectorAll('button'));
+      function set(v) {
+        acc.classList.remove('acc-rail', 'acc-cards', 'acc-num', 'acc-d1', 'acc-d2', 'acc-d3');
+        if (v) v.split(' ').forEach(function (c) { acc.classList.add(c); });
+        btns.forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+        try { localStorage.setItem('exStyle', v); } catch (e) {}
+      }
+      btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.v); }); });
+      var saved = null; try { saved = localStorage.getItem('exStyle'); } catch (e) {}
+      set(btns.some(function (b) { return b.dataset.v === saved; }) ? saved : 'acc-num acc-d2');
+    })();
+  </script>
+<script>
+  AOS.init();
+</script>
+
+</html>
